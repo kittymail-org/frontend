@@ -17,39 +17,43 @@ class MainApp extends StatelessWidget {
           children: [
             SideBar(),
 
-            Container(
-              height: MediaQuery.of(context).size.height,
-              width: 1338,
-              padding: EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        'Kittymail',
-                        style: TextStyle(
-                          fontSize: 64,
-                          color: Color.fromARGB(255, 114, 50, 114),
-                        )
-                      ),
-
-                      Spacer(),
-
-                      Container(
-                        height: 62,
-                        width: 62,
-                        decoration: BoxDecoration(
-                          color: Color.fromARGB(255, 192, 112, 208),
-                          borderRadius: BorderRadius.circular(50)
+            Expanded(
+              flex: 1,
+              child: Container(
+                height: MediaQuery.of(context).size.height,
+                width: 1338,
+                padding: EdgeInsets.all(24),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          'Kittymail',
+                          style: TextStyle(
+                            fontSize: 64,
+                            color: Color.fromARGB(255, 114, 50, 114),
+                          )
                         ),
-                      )
-                    ]
-                  ),
 
-                  MailList()
-                ]
+                        Spacer(),
+
+                        Container(
+                          height: 62,
+                          width: 62,
+                          decoration: BoxDecoration(
+                            color: Color.fromARGB(255, 192, 112, 208),
+                            borderRadius: BorderRadius.circular(50)
+                          ),
+                        )
+                      ]
+                    ),
+
+                    MailList()
+                  ]
+                )
               )
             )
+
           ],
         )
       ),
