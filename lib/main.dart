@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kittymail/pages/main.dart';
+import 'package:kittymail/pages/recieved.dart';
 import 'package:kittymail/side_bar.dart';
 
 void main() {

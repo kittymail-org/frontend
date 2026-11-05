@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kittymail/pages/recieved.dart';
+import 'package:kittymail/pages/mail.dart';
 
 class ProfilePicture extends StatelessWidget {
   const ProfilePicture({super.key});
