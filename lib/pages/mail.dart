@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:kittymail/mail_list.dart';
 
-class RecievedPage extends StatelessWidget {
-  const RecievedPage({super.key});
+class MailPage extends StatelessWidget {
+  const MailPage({super.key});
 
   @override
   Widget build(BuildContext context) {

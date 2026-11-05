@@ -30,7 +30,9 @@ class Mail extends StatelessWidget {
         InkWell(
           onTap: () => {
             Navigator.of(context).push(
-              MaterialPageRoute(builder: (context) => RecievedPage()),
+              MaterialPageRoute(builder: (context) {
+                return MailPage();
+              }),
             )
           },
 

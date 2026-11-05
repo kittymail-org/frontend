@@ -21,7 +21,7 @@ class MainApp extends StatelessWidget {
 
             Expanded(
               flex: 1,
-              child: MainPage(),
+              child: RecievedPage(),
             )
           ],
         )
