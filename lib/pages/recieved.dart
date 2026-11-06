@@ -8,20 +8,19 @@ class RecievedPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: Theme.of(context),
       home: Scaffold(
-        backgroundColor: Color.fromARGB(255, 252, 252, 252),
+        backgroundColor: Theme.of(context).colorScheme.surface,
         body: Container(
           padding: EdgeInsets.all(24),
           child: Column(
+            spacing: 16,
             children: [
               Row(
                 children: [
                   Text(
                     'Kittymail',
-                    style: TextStyle(
-                      fontSize: 64,
-                      color: Color.fromARGB(255, 114, 50, 114),
-                    )
+                    style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
                   ),
 
                   Spacer(),
@@ -30,14 +29,14 @@ class RecievedPage extends StatelessWidget {
                     height: 62,
                     width: 62,
                     decoration: BoxDecoration(
-                      color: Color.fromARGB(255, 192, 112, 208),
+                      color: Theme.of(context).colorScheme.secondary,
                       borderRadius: BorderRadius.circular(50)
                     ),
                   )
                 ]
               ),
 
-              MailList()
+              MailList(false)
             ]
           )
         ),

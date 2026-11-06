@@ -8,8 +8,9 @@ class MailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: Theme.of(context),
       home: Scaffold(
-        backgroundColor: Color.fromARGB(255, 252, 252, 252),
+        backgroundColor: Theme.of(context).colorScheme.surface,
         body: Container(
           padding: EdgeInsets.all(24),
           child: Row(
@@ -17,7 +18,7 @@ class MailPage extends StatelessWidget {
             children: [
               SideBar(),
 
-              Mail()
+              MailBorder()
             ]
           )
         )
@@ -39,12 +40,7 @@ class SideBar extends StatelessWidget {
         children: [
           Text(
             'Kittymail',
-            style: TextStyle(
-              fontFamily: 'Imperial Script',
-              fontWeight: FontWeight(400),
-              fontSize: 64,
-              color: Color.fromARGB(255, 114, 50, 114)
-            ),
+            style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
           ),
 
           Container(
@@ -53,7 +49,7 @@ class SideBar extends StatelessWidget {
             decoration: BoxDecoration(
               border: BoxBorder.all(
                 width: 1,
-                color: Color.fromARGB(255, 230, 189, 230)
+                color: Theme.of(context).colorScheme.primary
               ),
 
               borderRadius: BorderRadius.circular(16)
@@ -61,24 +57,19 @@ class SideBar extends StatelessWidget {
 
             child: Text(
               'Masz x nieprzeczytane wiadomosci',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontWeight: FontWeight(600),
-                fontSize: 20,
-                color: Color.fromARGB(255, 114, 50, 114)
-              ),
+              style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
             ),
           ),
 
-          MailList()
+          MailList(true)
         ],
       ),
     );
   }
 }
 
-class Mail extends StatelessWidget {
-  const Mail({super.key});
+class MailBorder extends StatelessWidget {
+  const MailBorder({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -88,10 +79,20 @@ class Mail extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(
             width: 1,
-            color: Color.fromARGB(255, 230, 189, 230)
+            color: Theme.of(context).colorScheme.primary
           ),
           borderRadius: BorderRadius.circular(20)
         ),
+        padding: EdgeInsets.all(24),
+
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          navigatorKey: mailNavigatorKey,
+          theme: Theme.of(context),
+          home: Scaffold(
+            body: Mail(),
+          )
+        )
       ),
     );
   }

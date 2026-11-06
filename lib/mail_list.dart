@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:kittymail/pages/mail.dart';
 
+final GlobalKey<NavigatorState> mailNavigatorKey = GlobalKey<NavigatorState>();
+
 class ProfilePicture extends StatelessWidget {
   const ProfilePicture({super.key});
 
@@ -10,7 +12,7 @@ class ProfilePicture extends StatelessWidget {
       height: 44,
       width: 44,
       decoration: BoxDecoration(
-        color: Color.fromARGB(255, 192, 112, 208),
+        color: Theme.of(context).colorScheme.secondary,
         borderRadius: BorderRadius.circular(22)
       ),
     );
@@ -18,9 +20,182 @@ class ProfilePicture extends StatelessWidget {
 }
 
 class Mail extends StatelessWidget {
-  final Map mailPreview;
+  const Mail({super.key});
 
-  const Mail(this.mailPreview, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: 20,
+      children: [
+        SizedBox(
+          height: 48,
+          child: Row(
+            spacing: 12,
+            children: [
+              ProfilePicture(),
+
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 2),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Name',
+                      style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                    ),
+
+                    Text(
+                      'Email',
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
+                    )
+                  ],
+                )
+              ),
+              
+              Spacer(),
+
+              Container(
+                height: 31,
+                width: 72,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary,
+                  borderRadius: BorderRadius.circular(16)
+                ),
+
+                child: Center(
+                  child: Text(
+                    'Status',
+                    style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+                  )
+                )
+              ),
+
+              Container(
+                height: 31,
+                width: 102,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.secondary,
+                  borderRadius: BorderRadius.circular(16)
+                ),
+
+                child: Center(
+                  child: Text(
+                    'Date',
+                    style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.onSecondary)
+                  )
+                )
+              )
+            ],
+          ),
+        ),
+
+        LayoutBuilder (
+          builder: (context, constraints) {
+            return SizedBox(
+              width: constraints.maxWidth,
+              child: Text(
+                'Title',
+                style: Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                textAlign: TextAlign.left
+              )
+            );
+          }
+        ),
+
+        LayoutBuilder (
+          builder: (context, constraints) {
+            return SizedBox(
+              width: constraints.maxWidth,
+              child: Text(
+                'Od: Person1 · Do: Person2',
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
+                textAlign: TextAlign.left
+              )
+            );
+          }
+        ),
+
+        Divider(
+          color: Theme.of(context).colorScheme.primary
+        ),
+
+        LayoutBuilder (
+          builder: (context, constraints) {
+            return SizedBox(
+              width: constraints.maxWidth,
+              child: Text(
+                'Content',
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight(400)),
+                textAlign: TextAlign.left
+              )
+            );
+          }
+        ),
+
+        Spacer(),
+
+        Row(
+          spacing: 12,
+          children: [
+            Container(
+              height: 37,
+              width: 80,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.secondary,
+                borderRadius: BorderRadius.circular(19)
+              ),
+
+              child: Center(
+                child: Text(
+                  'Reply',
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
+                ),
+              )
+            ),
+
+            Container(
+              height: 37,
+              width: 123,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.secondary,
+                borderRadius: BorderRadius.circular(19)
+              ),
+
+              child: Center(
+                child: Text(
+                  'Forward',
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
+                ),
+              )
+            ),
+
+            Container(
+              height: 37,
+              width: 104,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.secondary,
+                borderRadius: BorderRadius.circular(19)
+              ),
+
+              child: Center(
+                child: Text(
+                  'Archive',
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
+                ),
+              )
+            )
+          ]
+        )
+      ],
+    );
+  }
+}
+
+class MailPreview extends StatelessWidget {
+  final Map mailPreview;
+  final bool useNavigatorKey;
+
+  const MailPreview(this.mailPreview, this.useNavigatorKey, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,25 +203,30 @@ class Mail extends StatelessWidget {
       builder: (context, constraints) {
         return
         InkWell(
-          onTap: () => {
+          onTap: () {
+            if(useNavigatorKey == true) {
+              mailNavigatorKey.currentState?.push(
+                MaterialPageRoute(builder: (context) => const Mail())
+              );
+              return;
+            }
+
             Navigator.of(context).push(
-              MaterialPageRoute(builder: (context) {
-                return MailPage();
-              }),
-            )
+              MaterialPageRoute(builder: (context) => MailPage()),
+            );
           },
 
-          splashColor: Color.fromARGB(255, 220, 199, 225),
-          highlightColor: Color.fromARGB(255, 240, 227, 243),
-          hoverColor: Color.fromARGB(255, 224, 196, 230),
+          splashColor: Theme.of(context).colorScheme.secondary,
+          highlightColor: Theme.of(context).colorScheme.secondary,
+          hoverColor: Theme.of(context).colorScheme.primary,
           borderRadius: BorderRadius.circular(16),
           child: Container(
             width: constraints.maxWidth,
-            height: 76,
+            height: 80,
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
               border: Border.all(
-                color: Color.fromARGB(255, 230, 189, 230),
+                color: Theme.of(context).colorScheme.primary,
                 width: 1
               ),
 
@@ -62,22 +242,12 @@ class Mail extends StatelessWidget {
                   children: [
                     Text(
                       mailPreview['sender'],
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight(600),
-                        fontSize: 16,
-                        color: Color.fromARGB(255, 114, 50, 114)
-                      ),
+                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                     ),
 
                     Text(
                       mailPreview['title'],
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight(600),
-                        fontSize: 13,
-                        color: Color.fromARGB(255, 114, 50, 114)
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                     ),
                   ],
                 ),
@@ -86,12 +256,7 @@ class Mail extends StatelessWidget {
 
                 Text(
                   'Date',
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight(400),
-                    fontSize: 13,
-                    color: Color.fromARGB(255, 100, 93, 102)
-                  )
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
                 )
               ],
             ),
@@ -103,7 +268,9 @@ class Mail extends StatelessWidget {
 }
 
 class MailList extends StatelessWidget {
-  MailList({super.key});
+  final bool useNavigatorKey;
+
+  MailList(this.useNavigatorKey, {super.key});
 
   final List<Map> mailPreviewList = [
     {
@@ -121,18 +288,13 @@ class MailList extends StatelessWidget {
       'sender': 'Example Sender 3',
       'title': 'Example Title 3'
     },
-    {
-      'mail_id': 5,
-      'sender': 'Example Sender 5',
-      'title': 'Example Title 5'
-    }
   ];
 
-  List<Widget> createMailPreviews(List<Map> mailPreviewList) {
+  List<Widget> createMailPreviews(List<Map> mailPreviewList, bool useNavigatorKey) {
     List<Widget> mailPreviews = [];
 
     for(var i = 0; i < mailPreviewList.length; i++) {
-      mailPreviews.add(Mail(mailPreviewList[i]));
+      mailPreviews.add(MailPreview(mailPreviewList[i], useNavigatorKey));
     }
 
     return mailPreviews;
@@ -147,7 +309,7 @@ class MailList extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
           border: BoxBorder.all(
-            color: Color.fromARGB(255, 230, 189, 230),
+            color: Theme.of(context).colorScheme.primary,
             width: 1
           )
         ),
@@ -158,24 +320,14 @@ class MailList extends StatelessWidget {
               children: [
                 Text(
                   'Odebrano',
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight(600),
-                    fontSize: 20,
-                    color: Color.fromARGB(255, 114, 50, 114)
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                 ),
 
                 Spacer(),
 
                 Text(
                   'xxx nieprzeczytane',
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight(400),
-                    fontSize: 14,
-                    color: Color.fromARGB(255, 100, 93, 102)
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
                 ),
               ],
 
@@ -183,7 +335,7 @@ class MailList extends StatelessWidget {
 
             Column(
               spacing: 12,
-              children: createMailPreviews(mailPreviewList),
+              children: createMailPreviews(mailPreviewList, useNavigatorKey),
             )
           ]
         )

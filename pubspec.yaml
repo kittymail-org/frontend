@@ -3,12 +3,17 @@ description: "A new Flutter project."
 publish_to: 'none'
 version: 0.1.0+1
 
+assests:
+  - google_fonts/Inter
+  - google_fonts/ImperialScript
+
 environment:
   sdk: ^3.13.7
 
 dependencies:
   flutter:
     sdk: flutter
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:

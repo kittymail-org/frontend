@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import 'package:kittymail/pages/recieved.dart';
 import 'package:kittymail/side_bar.dart';
+import 'package:kittymail/themes.dart';
 
 void main() {
   runApp(const MainApp());
@@ -13,8 +15,9 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: lightTheme,
       home: Scaffold(
-        backgroundColor: Color.fromARGB(255, 252, 252, 252),
+        backgroundColor: Theme.of(context).colorScheme.surface,
         body: Row(
           children: [
             SideBar(),
