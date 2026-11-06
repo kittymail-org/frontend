@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:kittymail/pages/recieved_page.dart';
+import 'package:kittymail/themes.dart';
+
 void main() {
   runApp(const MainApp());
 }
@@ -11,9 +14,8 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: Color.fromARGB(255, 252, 252, 252)
-      ),
+      theme: lightTheme,
+      home: RecievedPage()
     );
   }
 }
