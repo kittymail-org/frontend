@@ -19,68 +19,71 @@ class MailPreview extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        return Ink(
-          width: constraints.maxWidth,
-          height: 80,
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: Theme.of(context).colorScheme.primary,
-              width: 1
-            ),
-
-            borderRadius: BorderRadius.circular(16),
-            color: color
-          ),
-          child: InkWell(
-            onTap: () {
-              if (activeMail == mailPreview['mail_id']) return;
-
-              onSelected();
-              if(useNavigatorKey == true) {
-                final Offset start = mailPreview['mail_id'] > activeMail ? Offset(0.0, 1.0) : Offset(0.0, -1.0);
-                mailNavigatorKey.currentState?.push(mailRoute(start));
-
-                return;
-              }
-
-              Navigator.of(context).push(mailPageRoute());
-            },
-
-            splashColor: Theme.of(context).colorScheme.secondary,
-            highlightColor: Theme.of(context).colorScheme.secondary,
-            hoverColor: Theme.of(context).colorScheme.primary,
-            borderRadius: BorderRadius.circular(16),
-            child: Padding(
-              padding: EdgeInsets.all(16),
-              child: Row(
-                spacing: 12,
-                children: [
-                  ProfilePicture(),
-
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        mailPreview['sender'],
-                        style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
-                      ),
-
-                      Text(
-                        mailPreview['title'],
-                        style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
-                      ),
-                    ],
-                  ),
-                
-                  Spacer(),
-
-                  Text(
-                    'Date',
-                    style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
-                  )
-                ],
+        return Material(
+          color: Colors.transparent,
+          child: Ink(
+            width: constraints.maxWidth,
+            height: 80,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: Theme.of(context).colorScheme.primary,
+                width: 1
               ),
+
+              borderRadius: BorderRadius.circular(16),
+              color: color
+            ),
+            child: InkWell(
+              onTap: () {
+                if (activeMail == mailPreview['mail_id']) return;
+
+                onSelected();
+                if(useNavigatorKey == true) {
+                  final Offset start = mailPreview['mail_id'] > activeMail ? Offset(0.0, 1.0) : Offset(0.0, -1.0);
+                  mailNavigatorKey.currentState?.push(mailRoute(start));
+
+                  return;
+                }
+
+                Navigator.of(context).push(mailPageRoute());
+              },
+
+              splashColor: Theme.of(context).colorScheme.secondary,
+              highlightColor: Theme.of(context).colorScheme.secondary,
+              hoverColor: Theme.of(context).colorScheme.primary,
+              borderRadius: BorderRadius.circular(16),
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Row(
+                  spacing: 12,
+                  children: [
+                    ProfilePicture(),
+
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          mailPreview['sender'],
+                          style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                        ),
+
+                        Text(
+                          mailPreview['title'],
+                          style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                        ),
+                      ],
+                    ),
+                  
+                    Spacer(),
+
+                    Text(
+                      'Date',
+                      style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
+                    )
+                  ],
+                ),
+              )
             )
           )
         );
