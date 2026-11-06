@@ -20,7 +20,15 @@ class ProfilePicture extends StatelessWidget {
 }
 
 class Mail extends StatelessWidget {
-  const Mail({super.key});
+  Mail({super.key});
+
+  final Map mailData = {
+    'content': 'This is some example email content',
+    'mail_id': 1,
+    'sender': 'Example Sender',
+    'sender_name': 'examplesender@example.com',
+    'title': 'Example Title'
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -40,12 +48,12 @@ class Mail extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Name',
+                    mailData['sender'],
                     style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                   ),
 
                   Text(
-                    'Email',
+                    mailData['sender_name'],
                     style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
                   )
                 ],
@@ -89,13 +97,13 @@ class Mail extends StatelessWidget {
         ),
 
         Text(
-          'Title',
+          mailData['title'],
           style: Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
           textAlign: TextAlign.left
         ),
 
         Text(
-          'From: Person1 · To: Person2',
+          'From: ${ mailData['sender'] } · To: Person2',
           style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
           textAlign: TextAlign.left
         ),
@@ -105,7 +113,7 @@ class Mail extends StatelessWidget {
         ),
 
         Text(
-          'Content',
+          mailData['content'],
           style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight(400)),
           textAlign: TextAlign.left
         ),
@@ -184,7 +192,7 @@ class MailPreview extends StatelessWidget {
           onTap: () {
             if(useNavigatorKey == true) {
               mailNavigatorKey.currentState?.push(
-                MaterialPageRoute(builder: (context) => const Mail())
+                MaterialPageRoute(builder: (context) => Mail())
               );
               return;
             }
