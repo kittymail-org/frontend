@@ -218,10 +218,13 @@ class MailPreview extends StatelessWidget {
           ),
           child: InkWell(
             onTap: () {
-              onSelected();
+              if (activeMail == mailPreview['mail_id']) return;
 
+              onSelected();
               if(useNavigatorKey == true) {
-                mailNavigatorKey.currentState?.push(mailRoute());
+                final Offset start = mailPreview['mail_id'] > activeMail ? Offset(0.0, 1.0) : Offset(0.0, -1.0);
+                mailNavigatorKey.currentState?.push(mailRoute(start));
+
                 return;
               }
 
@@ -270,7 +273,7 @@ class MailPreview extends StatelessWidget {
     );
   }
 
-  Route mailRoute() {
+  Route mailRoute(Offset start) {
     return PageRouteBuilder(
       pageBuilder: (context, animation, secondaryAnimation) => Mail(),
       transitionDuration: const Duration(milliseconds: 500),
@@ -283,7 +286,7 @@ class MailPreview extends StatelessWidget {
         );
 
         final slide = Tween<Offset>(
-          begin: const Offset(1.0, 0.0),
+          begin: start,
           end: Offset.zero
         ).animate(curved);
 
