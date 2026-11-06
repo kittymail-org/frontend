@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import 'package:kittymail/pages/mail_page.dart';
 import 'package:kittymail/mail.dart';
+import 'package:kittymail/animations.dart';
 
 final GlobalKey<NavigatorState> mailNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -85,31 +87,6 @@ class MailPreview extends StatelessWidget {
               )
             )
           )
-        );
-      },
-    );
-  }
-
-  Route mailRoute() {
-    return PageRouteBuilder(
-      pageBuilder: (context, animation, secondaryAnimation) => Mail(),
-      transitionDuration: const Duration(milliseconds: 500),
-      reverseTransitionDuration: const Duration(milliseconds: 500),
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final curved = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeInOutQuad,
-          reverseCurve: Curves.easeInOutQuad
-        );
-
-        final slide = Tween<Offset>(
-          begin: Offset(0.0, 1.0),
-          end: Offset.zero
-        ).animate(curved);
-
-        return SlideTransition(
-            position: slide,
-            child: child
         );
       },
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
+import 'package:kittymail/animations.dart';
 import 'package:kittymail/mail_list.dart';
-import 'package:kittymail/mail.dart';
 import 'package:kittymail/side_bar.dart';
 
 class MailPage extends StatelessWidget {
@@ -102,7 +103,7 @@ class MailApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       navigatorKey: mailNavigatorKey,
       theme: Theme.of(context),
-      home: Mail()
+      onGenerateRoute: (settings) => mailRoute()
     );
   }
 }
