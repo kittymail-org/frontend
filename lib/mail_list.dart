@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:kittymail/pages/mail_page.dart';
-import 'package:kittymail/mail.dart';
+import 'package:kittymail/profile_picture.dart';
 import 'package:kittymail/animations.dart';
 
 final GlobalKey<NavigatorState> mailNavigatorKey = GlobalKey<NavigatorState>();
@@ -58,7 +58,7 @@ class MailPreview extends StatelessWidget {
                 child: Row(
                   spacing: 12,
                   children: [
-                    ProfilePicture(),
+                    ProfilePicture(size: 44),
 
                     Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
