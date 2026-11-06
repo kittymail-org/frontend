@@ -17,7 +17,7 @@ class MailPage extends StatelessWidget {
         children: [
           Hero(
             tag: 'side_bar',
-            child: SideBar()
+            child: SideBar(active_id: 1)
           ),
           Expanded(
             flex: 1,
@@ -30,7 +30,10 @@ class MailPage extends StatelessWidget {
 
                   Expanded(
                     flex: 1,
-                    child: MailApp()
+                    child: Navigator(
+                      key: mailNavigatorKey,
+                      onGenerateRoute: (settings) => mailRoute(),
+                    )
                   )
                 ]
               )
@@ -90,20 +93,6 @@ class LeftSection extends StatelessWidget {
           )
         ],
       ),
-    );
-  }
-}
-
-class MailApp extends StatelessWidget {
-  const MailApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      navigatorKey: mailNavigatorKey,
-      theme: Theme.of(context),
-      onGenerateRoute: (settings) => mailRoute()
     );
   }
 }

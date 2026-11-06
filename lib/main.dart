@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-// import 'package:kittymail/pages/draft_page.dart';
-import 'package:kittymail/pages/recieved_page.dart';
+import 'package:kittymail/pages/draft_page.dart';
+// import 'package:kittymail/pages/recieved_page.dart';
 import 'package:kittymail/themes.dart';
 
 void main() {
@@ -16,7 +16,7 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
-      home: RecievedPage()
+      home: DraftPage()
     );
   }
 }

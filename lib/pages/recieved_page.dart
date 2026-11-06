@@ -16,7 +16,7 @@ class RecievedPage extends StatelessWidget {
         children: [
           Hero(
             tag: 'side_bar',
-            child: SideBar()
+            child: SideBar(active_id: 1)
           ),
 
           Expanded(
