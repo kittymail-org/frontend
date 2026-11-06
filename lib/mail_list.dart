@@ -203,13 +203,11 @@ class MailPreview extends StatelessWidget {
         InkWell(
           onTap: () {
             if(useNavigatorKey == true) {
-              mailNavigatorKey.currentState?.push(createRoute());
+              mailNavigatorKey.currentState?.push(mailRoute());
               return;
             }
 
-            Navigator.of(context).push(
-              MaterialPageRoute(builder: (context) => MailPage()),
-            );
+            Navigator.of(context).push(mailPageRoute());
           },
 
           splashColor: Theme.of(context).colorScheme.secondary,
@@ -264,9 +262,34 @@ class MailPreview extends StatelessWidget {
     );
   }
 
-  Route createRoute() {
+  Route mailRoute() {
     return PageRouteBuilder(
       pageBuilder: (context, animation, secondaryAnimation) => Mail(),
+      transitionDuration: const Duration(milliseconds: 500),
+      reverseTransitionDuration: const Duration(milliseconds: 500),
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeInOutQuad,
+          reverseCurve: Curves.easeInOutQuad
+        );
+
+        final slide = Tween<Offset>(
+          begin: const Offset(1.0, 0.0),
+          end: Offset.zero
+        ).animate(curved);
+
+        return SlideTransition(
+            position: slide,
+            child: child
+        );
+      },
+    );
+  }
+
+  Route mailPageRoute() {
+    return PageRouteBuilder(
+      pageBuilder: (context, animation, secondaryAnimation) => MailPage(),
       transitionDuration: const Duration(milliseconds: 500),
       reverseTransitionDuration: const Duration(milliseconds: 500),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {

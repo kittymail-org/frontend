@@ -15,10 +15,14 @@ class RecievedPage extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(
-                  'Kittymail',
-                  style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+                Hero(
+                  tag: 'title',
+                  child: Text(
+                    'Kittymail',
+                    style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+                  )
                 ),
+                
 
                 Spacer(),
 
@@ -35,7 +39,10 @@ class RecievedPage extends StatelessWidget {
 
             Expanded(
               flex: 1,
-              child: MailList(false)
+              child: Hero(
+                tag: 'mail_list', 
+                child: MailList(false)
+              )
             )
           ]
         )

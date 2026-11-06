@@ -37,9 +37,12 @@ class SideBar extends StatelessWidget {
       child: Column(
         spacing: 16,
         children: [
-          Text(
-            'Kittymail',
-            style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+          Hero(
+            tag: 'title',
+            child: Text(
+              'Kittymail',
+              style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+            )
           ),
 
           Container(
@@ -62,7 +65,10 @@ class SideBar extends StatelessWidget {
 
           Expanded(
             flex: 1,
-            child: MailList(true)
+            child: Hero(
+              tag: 'mail_list', 
+              child: MailList(true)
+            )
           )
         ],
       ),
