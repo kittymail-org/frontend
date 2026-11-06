@@ -54,7 +54,7 @@ class Mail extends StatelessWidget {
 
                   Text(
                     mailData['sender_name'],
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
+                    style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
                   )
                 ],
               )
@@ -104,7 +104,7 @@ class Mail extends StatelessWidget {
 
         Text(
           'From: ${ mailData['sender'] } · To: Person2',
-          style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
+          style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
           textAlign: TextAlign.left
         ),
 
@@ -114,7 +114,7 @@ class Mail extends StatelessWidget {
 
         Text(
           mailData['content'],
-          style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight(400)),
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.onSurface),
           textAlign: TextAlign.left
         ),
 
@@ -134,7 +134,7 @@ class Mail extends StatelessWidget {
               child: Center(
                 child: Text(
                   'Reply',
-                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
                 ),
               )
             ),
@@ -150,7 +150,7 @@ class Mail extends StatelessWidget {
               child: Center(
                 child: Text(
                   'Forward',
-                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
                 ),
               )
             ),
@@ -166,7 +166,7 @@ class Mail extends StatelessWidget {
               child: Center(
                 child: Text(
                   'Archive',
-                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
+                  style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.surface)
                 ),
               )
             )
@@ -230,12 +230,12 @@ class MailPreview extends StatelessWidget {
                   children: [
                     Text(
                       mailPreview['sender'],
-                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                      style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                     ),
 
                     Text(
                       mailPreview['title'],
-                      style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                      style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                     ),
                   ],
                 ),
@@ -244,7 +244,7 @@ class MailPreview extends StatelessWidget {
 
                 Text(
                   'Date',
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
+                  style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
                 )
               ],
             ),
@@ -315,7 +315,7 @@ class MailList extends StatelessWidget {
 
                 Text(
                   'xxx unread',
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
+                  style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
                 ),
               ],
 

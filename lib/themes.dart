@@ -49,17 +49,11 @@ final ThemeData lightTheme = ThemeData(
       )
     ),
 
+
     bodyLarge: GoogleFonts.inter(
       textStyle: const TextStyle(
         fontSize: 16,
-        fontWeight: FontWeight(600),
-        decoration: TextDecoration.none,
-      )
-    ),
-    bodyMedium: GoogleFonts.inter(
-      textStyle: const TextStyle(
-        fontSize: 14,
-        fontWeight: FontWeight(600),
+        fontWeight: FontWeight(400),
         decoration: TextDecoration.none,
       )
     ),
@@ -71,6 +65,20 @@ final ThemeData lightTheme = ThemeData(
       )
     ),
 
+    labelLarge: GoogleFonts.inter(
+      textStyle: const TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight(600),
+        decoration: TextDecoration.none,
+      )
+    ),
+    labelMedium: GoogleFonts.inter(
+      textStyle: const TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight(600),
+        decoration: TextDecoration.none,
+      )
+    ),
     labelSmall: GoogleFonts.inter(
       textStyle: const TextStyle(
         fontSize: 13,
