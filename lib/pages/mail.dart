@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kittymail/mail_list.dart';
+import 'package:kittymail/mail.dart';
 
 class MailPage extends StatelessWidget {
   final int activeMail;
