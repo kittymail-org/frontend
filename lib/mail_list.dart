@@ -39,8 +39,7 @@ class MailPreview extends StatelessWidget {
 
                 onSelected();
                 if(useNavigatorKey == true) {
-                  final Offset start = mailPreview['mail_id'] > activeMail ? Offset(0.0, 1.0) : Offset(0.0, -1.0);
-                  mailNavigatorKey.currentState?.push(mailRoute(start));
+                  mailNavigatorKey.currentState?.push(mailRoute());
 
                   return;
                 }
@@ -91,7 +90,7 @@ class MailPreview extends StatelessWidget {
     );
   }
 
-  Route mailRoute(Offset start) {
+  Route mailRoute() {
     return PageRouteBuilder(
       pageBuilder: (context, animation, secondaryAnimation) => Mail(),
       transitionDuration: const Duration(milliseconds: 500),
@@ -104,7 +103,7 @@ class MailPreview extends StatelessWidget {
         );
 
         final slide = Tween<Offset>(
-          begin: start,
+          begin: Offset(0.0, 1.0),
           end: Offset.zero
         ).animate(curved);
 
@@ -119,8 +118,8 @@ class MailPreview extends StatelessWidget {
   Route mailPageRoute() {
     return PageRouteBuilder(
       pageBuilder: (context, animation, secondaryAnimation) => MailPage(mailPreview['mail_id']),
-      transitionDuration: const Duration(milliseconds: 1000),
-      reverseTransitionDuration: const Duration(milliseconds: 1000),
+      transitionDuration: const Duration(milliseconds: 650),
+      reverseTransitionDuration: const Duration(milliseconds: 650),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         final curved = CurvedAnimation(
           parent: animation,

@@ -37,7 +37,8 @@ class Mail extends StatelessWidget {
             width: 1,
             color: Theme.of(context).colorScheme.primary
           ),
-          borderRadius: BorderRadius.circular(20)
+          borderRadius: BorderRadius.circular(20),
+          color: Theme.of(context).colorScheme.surface
         ),
         padding: EdgeInsets.all(24),
         child: Column(
