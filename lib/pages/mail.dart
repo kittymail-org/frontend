@@ -6,24 +6,20 @@ class MailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: Theme.of(context),
-      home: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        body: Container(
-          padding: EdgeInsets.all(24),
-          child: Row(
-            spacing: 16,
-            children: [
-              SideBar(),
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      body: Container(
+        padding: EdgeInsets.all(24),
+        child: Row(
+          spacing: 16,
+          children: [
+            SideBar(),
 
-              Expanded(
-                flex: 1,
-                child: MailApp()
-              )
-            ]
-          )
+            Expanded(
+              flex: 1,
+              child: MailApp()
+            )
+          ]
         )
       )
     );

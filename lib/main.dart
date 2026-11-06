@@ -24,7 +24,11 @@ class MainApp extends StatelessWidget {
 
             Expanded(
               flex: 1,
-              child: RecievedPage(),
+              child: MaterialApp(
+                debugShowCheckedModeBanner: false,
+                theme: lightTheme,
+                home: RecievedPage()
+              ),
             )
           ],
         )

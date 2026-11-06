@@ -6,42 +6,37 @@ class RecievedPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: Theme.of(context),
-      home: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        body: Container(
-          padding: EdgeInsets.all(24),
-          child: Column(
-            spacing: 16,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    'Kittymail',
-                    style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+    return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      body: Container(
+        padding: EdgeInsets.all(24),
+        child: Column(
+          spacing: 16,
+          children: [
+            Row(
+              children: [
+                Text(
+                  'Kittymail',
+                  style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+                ),
+
+                Spacer(),
+
+                Container(
+                  height: 62,
+                  width: 62,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondary,
+                    borderRadius: BorderRadius.circular(50)
                   ),
+                )
+              ]
+            ),
 
-                  Spacer(),
-
-                  Container(
-                    height: 62,
-                    width: 62,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.secondary,
-                      borderRadius: BorderRadius.circular(50)
-                    ),
-                  )
-                ]
-              ),
-
-              MailList(false)
-            ]
-          )
-        ),
-      )
+            MailList(false)
+          ]
+        )
+      ),
     );
-    
   }
 }
