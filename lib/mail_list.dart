@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kittymail/pages/mail.dart';
+import 'package:kittymail/pages/mail_page.dart';
 import 'package:kittymail/mail.dart';
 
 final GlobalKey<NavigatorState> mailNavigatorKey = GlobalKey<NavigatorState>();
@@ -119,8 +119,8 @@ class MailPreview extends StatelessWidget {
   Route mailPageRoute() {
     return PageRouteBuilder(
       pageBuilder: (context, animation, secondaryAnimation) => MailPage(mailPreview['mail_id']),
-      transitionDuration: const Duration(milliseconds: 500),
-      reverseTransitionDuration: const Duration(milliseconds: 500),
+      transitionDuration: const Duration(milliseconds: 1000),
+      reverseTransitionDuration: const Duration(milliseconds: 1000),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         final curved = CurvedAnimation(
           parent: animation,

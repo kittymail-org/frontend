@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:kittymail/pages/recieved.dart';
+import 'package:kittymail/pages/recieved_page.dart';
 import 'package:kittymail/side_bar.dart';
 import 'package:kittymail/themes.dart';
 
