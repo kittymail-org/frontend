@@ -217,6 +217,8 @@ class MailPreview extends StatelessWidget {
                 ProfilePicture(),
 
                 Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       mailPreview['sender'],
