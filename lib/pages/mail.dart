@@ -18,7 +18,10 @@ class MailPage extends StatelessWidget {
             children: [
               SideBar(),
 
-              MailBorder()
+              Expanded(
+                flex: 1,
+                child: MailApp()
+              )
             ]
           )
         )
@@ -68,32 +71,16 @@ class SideBar extends StatelessWidget {
   }
 }
 
-class MailBorder extends StatelessWidget {
-  const MailBorder({super.key});
+class MailApp extends StatelessWidget {
+  const MailApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      flex: 1,
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(
-            width: 1,
-            color: Theme.of(context).colorScheme.primary
-          ),
-          borderRadius: BorderRadius.circular(20)
-        ),
-        padding: EdgeInsets.all(24),
-
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-          navigatorKey: mailNavigatorKey,
-          theme: Theme.of(context),
-          home: Scaffold(
-            body: Mail(),
-          )
-        )
-      ),
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      navigatorKey: mailNavigatorKey,
+      theme: Theme.of(context),
+      home: Mail()
     );
   }
 }
