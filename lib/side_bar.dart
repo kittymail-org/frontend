@@ -1,36 +1,5 @@
 import 'package:flutter/material.dart';
 
-class DrawerTest extends StatelessWidget {
-  const DrawerTest({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return NavigationRail(
-      destinations: const <NavigationRailDestination>[
-        NavigationRailDestination(
-          icon: Icon(Icons.favorite_border),
-          selectedIcon: Icon(Icons.favorite),
-          label: Text('First'),
-        ),
-        NavigationRailDestination(
-          icon: Badge(child: Icon(Icons.bookmark_border)),
-          selectedIcon: Badge(child: Icon(Icons.book)),
-          label: Text('Second'),
-        ),
-        NavigationRailDestination(
-          icon: Badge(label: Text('4'), child: Icon(Icons.star_border)),
-          selectedIcon: Badge(
-            label: Text('4'),
-            child: Icon(Icons.star),
-          ),
-          label: Text('Third'),
-        ),
-      ],
-      selectedIndex: 1
-    );
-  }
-}
-
 class SideBar extends StatelessWidget {
   const SideBar({super.key});
 
