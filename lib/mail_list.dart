@@ -325,43 +325,40 @@ class MailList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      flex: 1,
-      child: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          border: BoxBorder.all(
-            color: Theme.of(context).colorScheme.primary,
-            width: 1
-          )
-        ),
-        child: Column(
-          spacing: 12,
-          children: [
-            Row(
-              children: [
-                Text(
-                  'Recieved',
-                  style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
-                ),
-
-                Spacer(),
-
-                Text(
-                  'xxx unread',
-                  style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
-                ),
-              ],
-
-            ),
-
-            Column(
-              spacing: 12,
-              children: createMailPreviews(mailPreviewList, useNavigatorKey),
-            )
-          ]
+    return Container(
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: BoxBorder.all(
+          color: Theme.of(context).colorScheme.primary,
+          width: 1
         )
+      ),
+      child: Column(
+        spacing: 12,
+        children: [
+          Row(
+            children: [
+              Text(
+                'Recieved',
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+              ),
+
+              Spacer(),
+
+              Text(
+                'xxx unread',
+                style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
+              ),
+            ],
+
+          ),
+
+          Column(
+            spacing: 12,
+            children: createMailPreviews(mailPreviewList, useNavigatorKey),
+          )
+        ]
       )
     );
   }

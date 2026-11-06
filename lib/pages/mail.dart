@@ -60,7 +60,10 @@ class SideBar extends StatelessWidget {
             ),
           ),
 
-          MailList(true)
+          Expanded(
+            flex: 1,
+            child: MailList(true)
+          )
         ],
       ),
     );

@@ -33,7 +33,10 @@ class RecievedPage extends StatelessWidget {
               ]
             ),
 
-            MailList(false)
+            Expanded(
+              flex: 1,
+              child: MailList(false)
+            )
           ]
         )
       ),

@@ -24,15 +24,24 @@ class MainApp extends StatelessWidget {
 
             Expanded(
               flex: 1,
-              child: MaterialApp(
-                debugShowCheckedModeBanner: false,
-                theme: lightTheme,
-                home: RecievedPage()
-              ),
+              child: MainArea()
             )
           ],
         )
       ),
     );
+  }
+}
+
+class MainArea extends StatelessWidget {
+  const MainArea({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: Theme.of(context),
+        home: RecievedPage()
+      );
   }
 }
