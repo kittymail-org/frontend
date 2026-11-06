@@ -16,32 +16,7 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
-      home: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
-        body: Row(
-          children: [
-            SideBar(),
-
-            Expanded(
-              flex: 1,
-              child: MainArea()
-            )
-          ],
-        )
-      ),
+      home: RecievedPage()
     );
-  }
-}
-
-class MainArea extends StatelessWidget {
-  const MainArea({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: Theme.of(context),
-        home: RecievedPage()
-      );
   }
 }

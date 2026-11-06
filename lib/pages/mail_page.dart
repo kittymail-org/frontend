@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kittymail/mail_list.dart';
 import 'package:kittymail/mail.dart';
+import 'package:kittymail/side_bar.dart';
 
 class MailPage extends StatelessWidget {
   final int activeMail;
@@ -11,28 +12,39 @@ class MailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
-      body: Container(
-        padding: EdgeInsets.all(24),
-        child: Row(
-          spacing: 16,
-          children: [
-            SideBar(activeMail),
+      body: Row(
+        children: [
+          Hero(
+            tag: 'side_bar',
+            child: SideBar()
+          ),
+          Expanded(
+            flex: 1,
+            child: Container(
+              padding: EdgeInsets.all(24),
+              child: Row(
+                spacing: 16,
+                children: [
+                  LeftSection(activeMail),
 
-            Expanded(
-              flex: 1,
-              child: MailApp()
+                  Expanded(
+                    flex: 1,
+                    child: MailApp()
+                  )
+                ]
+              )
             )
-          ]
-        )
+          )
+        ],
       )
     );
   }
 }
 
-class SideBar extends StatelessWidget {
+class LeftSection extends StatelessWidget {
   final int activeMail;
 
-  const SideBar(this.activeMail, {super.key});
+  const LeftSection(this.activeMail, {super.key});
 
   @override
   Widget build(BuildContext context) {
