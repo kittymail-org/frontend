@@ -107,7 +107,7 @@ class Mail extends StatelessWidget {
             return SizedBox(
               width: constraints.maxWidth,
               child: Text(
-                'Od: Person1 · Do: Person2',
+                'From: Person1 · To: Person2',
                 style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
                 textAlign: TextAlign.left
               )
@@ -319,14 +319,14 @@ class MailList extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  'Odebrano',
+                  'Recieved',
                   style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                 ),
 
                 Spacer(),
 
                 Text(
-                  'xxx nieprzeczytane',
+                  'xxx unread',
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
                 ),
               ],

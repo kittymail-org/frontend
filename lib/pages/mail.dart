@@ -56,7 +56,7 @@ class SideBar extends StatelessWidget {
             ),
 
             child: Text(
-              'Masz x nieprzeczytane wiadomosci',
+              'You have x unread messages',
               style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
             ),
           ),
