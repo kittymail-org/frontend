@@ -190,72 +190,80 @@ class Mail extends StatelessWidget {
 }
 
 class MailPreview extends StatelessWidget {
+  final int activeMail;
   final Map mailPreview;
   final bool useNavigatorKey;
+  final VoidCallback onSelected;
 
-  const MailPreview(this.mailPreview, this.useNavigatorKey, {super.key});
+  const MailPreview(this.activeMail, this.mailPreview, this.useNavigatorKey, this.onSelected, {super.key});
 
   @override
   Widget build(BuildContext context) {
+    final bool isActive = activeMail == mailPreview['mail_id'];
+    final Color color = isActive ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.surface;
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        return
-        InkWell(
-          onTap: () {
-            if(useNavigatorKey == true) {
-              mailNavigatorKey.currentState?.push(mailRoute());
-              return;
-            }
+        return Ink(
+          width: constraints.maxWidth,
+          height: 80,
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: Theme.of(context).colorScheme.primary,
+              width: 1
+            ),
 
-            Navigator.of(context).push(mailPageRoute());
-          },
+            borderRadius: BorderRadius.circular(16),
+            color: color
+          ),
+          child: InkWell(
+            onTap: () {
+              onSelected();
 
-          splashColor: Theme.of(context).colorScheme.secondary,
-          highlightColor: Theme.of(context).colorScheme.secondary,
-          hoverColor: Theme.of(context).colorScheme.primary,
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            width: constraints.maxWidth,
-            height: 80,
-            padding: EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Theme.of(context).colorScheme.primary,
-                width: 1
+              if(useNavigatorKey == true) {
+                mailNavigatorKey.currentState?.push(mailRoute());
+                return;
+              }
+
+              Navigator.of(context).push(mailPageRoute());
+            },
+
+            splashColor: Theme.of(context).colorScheme.secondary,
+            highlightColor: Theme.of(context).colorScheme.secondary,
+            hoverColor: Theme.of(context).colorScheme.primary,
+            borderRadius: BorderRadius.circular(16),
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: Row(
+                spacing: 12,
+                children: [
+                  ProfilePicture(),
+
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        mailPreview['sender'],
+                        style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                      ),
+
+                      Text(
+                        mailPreview['title'],
+                        style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                      ),
+                    ],
+                  ),
+                
+                  Spacer(),
+
+                  Text(
+                    'Date',
+                    style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
+                  )
+                ],
               ),
-
-              borderRadius: BorderRadius.circular(16)
-            ),
-
-            child: Row(
-              spacing: 12,
-              children: [
-                ProfilePicture(),
-
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      mailPreview['sender'],
-                      style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
-                    ),
-
-                    Text(
-                      mailPreview['title'],
-                      style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
-                    ),
-                  ],
-                ),
-              
-                Spacer(),
-
-                Text(
-                  'Date',
-                  style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
-                )
-              ],
-            ),
+            )
           )
         );
       },
@@ -289,7 +297,7 @@ class MailPreview extends StatelessWidget {
 
   Route mailPageRoute() {
     return PageRouteBuilder(
-      pageBuilder: (context, animation, secondaryAnimation) => MailPage(),
+      pageBuilder: (context, animation, secondaryAnimation) => MailPage(mailPreview['mail_id']),
       transitionDuration: const Duration(milliseconds: 500),
       reverseTransitionDuration: const Duration(milliseconds: 500),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
@@ -313,12 +321,19 @@ class MailPreview extends StatelessWidget {
   }
 }
 
-class MailList extends StatelessWidget {
+class MailList extends StatefulWidget {
+  final int activeMail;
   final bool useNavigatorKey;
+  const MailList(this.activeMail, this.useNavigatorKey, {super.key});
 
-  MailList(this.useNavigatorKey, {super.key});
+  @override
+  State<MailList> createState() => _MailListState();
+}
 
-  final List<Map> mailPreviewList = [
+class _MailListState extends State<MailList> {
+  int? activeMail;
+
+  static const List<Map> mailPreviewListTemp = [
     {
       'mail_id': 1,
       'sender': 'Example Sender 1',
@@ -337,13 +352,15 @@ class MailList extends StatelessWidget {
   ];
 
   List<Widget> createMailPreviews(List<Map> mailPreviewList, bool useNavigatorKey) {
-    List<Widget> mailPreviews = [];
-
-    for(var i = 0; i < mailPreviewList.length; i++) {
-      mailPreviews.add(MailPreview(mailPreviewList[i], useNavigatorKey));
-    }
-
-    return mailPreviews;
+    return [
+      for(final mailPreview in mailPreviewList)
+        MailPreview(
+          activeMail ?? widget.activeMail,
+          mailPreview,
+          useNavigatorKey,
+          () => setState(() => activeMail = mailPreview['mail_id'])
+        ),
+    ];
   }
 
   @override
@@ -379,7 +396,7 @@ class MailList extends StatelessWidget {
 
           Column(
             spacing: 12,
-            children: createMailPreviews(mailPreviewList, useNavigatorKey),
+            children: createMailPreviews(mailPreviewListTemp, widget.useNavigatorKey),
           )
         ]
       )

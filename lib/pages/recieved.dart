@@ -41,7 +41,7 @@ class RecievedPage extends StatelessWidget {
               flex: 1,
               child: Hero(
                 tag: 'mail_list', 
-                child: MailList(false)
+                child: MailList(-1, false)
               )
             )
           ]

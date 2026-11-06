@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:kittymail/mail_list.dart';
 
 class MailPage extends StatelessWidget {
-  const MailPage({super.key});
+  final int activeMail;
+
+  const MailPage(this.activeMail, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,7 @@ class MailPage extends StatelessWidget {
         child: Row(
           spacing: 16,
           children: [
-            SideBar(),
+            SideBar(activeMail),
 
             Expanded(
               flex: 1,
@@ -27,7 +29,9 @@ class MailPage extends StatelessWidget {
 }
 
 class SideBar extends StatelessWidget {
-  const SideBar({super.key});
+  final int activeMail;
+
+  const SideBar(this.activeMail, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +71,7 @@ class SideBar extends StatelessWidget {
             flex: 1,
             child: Hero(
               tag: 'mail_list', 
-              child: MailList(true)
+              child: MailList(activeMail, true)
             )
           )
         ],
