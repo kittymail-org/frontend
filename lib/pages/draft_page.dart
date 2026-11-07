@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+import 'package:flutter_quill/flutter_quill.dart';
 
 import 'package:kittymail/side_bar.dart';
 import 'package:kittymail/profile_picture.dart';
+
+final QuillController controller = QuillController.basic();
 
 class DraftPage extends StatelessWidget {
   const DraftPage({super.key});
@@ -55,22 +57,41 @@ class DraftPage extends StatelessWidget {
 
                       child: Column(
                         children: [
-                          Container(
-                            height: 70,
-                            decoration: BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(
-                                  width: 1,
-                                  color: Theme.of(context).colorScheme.primary
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              return Container(
+                                width: constraints.maxWidth,
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      width: 1,
+                                      color: Theme.of(context).colorScheme.primary
+                                    )
+                                  ),
+                                  borderRadius: BorderRadius.circular(20)
+                                ),
+                                clipBehavior: Clip.antiAlias,
+                                child: QuillSimpleToolbar(
+                                  controller: controller,
+                                  config: QuillSimpleToolbarConfig(
+                                    color: Colors.transparent,
+                                    multiRowsDisplay: false,
+                                    toolbarSize: 58,
+                                    buttonOptions: QuillSimpleToolbarButtonOptions(
+                                      base: QuillToolbarBaseButtonOptions(
+                                        iconSize: 15,
+                                        iconButtonFactor: 1.2,
+                                        iconTheme: QuillIconTheme(
+                                        iconButtonUnselectedData: IconButtonData(
+                                          color: Theme.of(context).colorScheme.tertiary,
+                                        ),
+                                      ),
+                                      )
+                                    )
+                                  ),
                                 )
-                              ),
-                              borderRadius: BorderRadius.circular(20)
-                            ),
-                            child: Row(
-                              children: [
-                                
-                              ],
-                            ),
+                              );
+                            } 
                           ),
 
                           Expanded(
@@ -80,43 +101,19 @@ class DraftPage extends StatelessWidget {
                               child: Column(
                                 spacing: 10,
                                 children: [
-                                  TextField(
-                                    decoration: InputDecoration(
-                                      enabledBorder: UnderlineInputBorder(
-                                        borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)
-                                      ),
-                                      labelText: 'Topic:'
-                                    ),
-                                  ),
+                                  CustomTextField(title: 'Topic'),
 
-                                  TextField(
-                                    decoration: InputDecoration(
-                                      enabledBorder: UnderlineInputBorder(
-                                        borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)
-                                      ),
-                                      labelText: 'DW:'
-                                    ),
-                                  ),
+                                  CustomTextField(title: 'DW'),
 
-                                  TextField(
-                                    decoration: InputDecoration(
-                                      enabledBorder: UnderlineInputBorder(
-                                        borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)
-                                      ),
-                                      labelText: 'UDW:'
-                                    ),
-                                  ),
+                                  CustomTextField(title: 'UDW'),
 
                                   Expanded(
                                     flex: 1,
-                                    child: TextField(
-                                      maxLines: null,
-                                      minLines: null,
-                                      expands: true,
-
-                                      decoration: InputDecoration(
-                                        border: UnderlineInputBorder(borderSide: BorderSide.none)
-                                      ),
+                                    child: QuillEditor.basic(
+                                      controller: controller,
+                                      config: const QuillEditorConfig(
+                                        enableInteractiveSelection: true
+                                      ),  
                                     )
                                   )
                                 ],
@@ -133,6 +130,23 @@ class DraftPage extends StatelessWidget {
           )
         ],
       )
+    );
+  }
+}
+
+class CustomTextField extends StatelessWidget {
+  final String title;
+  const CustomTextField({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      decoration: InputDecoration(
+        enabledBorder: UnderlineInputBorder(
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)
+        ),
+        labelText: '$title:'
+      ),
     );
   }
 }
