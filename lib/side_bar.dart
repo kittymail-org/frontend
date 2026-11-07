@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:kittymail/pages/recieved_page.dart';
 import 'package:kittymail/pages/draft_page.dart';
 
+import 'package:kittymail/navigator_keys.dart';
+import 'package:kittymail/routes.dart';
+
 class SideBar extends StatelessWidget {
-  final int active_id;
-  const SideBar({super.key, required this.active_id});
-
-
+  final int activeId;
+  const SideBar({super.key, required this.activeId});
 
   @override
   Widget build(BuildContext context) {
@@ -25,12 +26,12 @@ class SideBar extends StatelessWidget {
               width: 62,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                color: active_id == 1 ? Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.surface,
+                color: activeId == 1 ? Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.surface,
               ),
 
               child: InkWell(
                 onTap: () => {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => RecievedPage()))
+                  pageNavigatorKey.currentState?.pushReplacement(pageRoute(RecievedPage()))
                 },
                 borderRadius: BorderRadius.circular(16),
                 highlightColor: Theme.of(context).colorScheme.secondary,
@@ -38,7 +39,7 @@ class SideBar extends StatelessWidget {
 
                 child: Icon(
                   Icons.inbox_outlined,
-                  color: active_id == 1 ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary
+                  color: activeId == 1 ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary
                 )
               )
             )
@@ -77,12 +78,12 @@ class SideBar extends StatelessWidget {
               width: 62,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                color: active_id == 4 ? Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.surface,
+                color: activeId == 4 ? Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.surface,
               ),
 
               child: InkWell(
                 onTap: () => {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (context) => DraftPage()))
+                  pageNavigatorKey.currentState?.pushReplacement(pageRoute(DraftPage()))
                 },
                 borderRadius: BorderRadius.circular(16),
                 highlightColor: Theme.of(context).colorScheme.secondary,
@@ -90,7 +91,7 @@ class SideBar extends StatelessWidget {
 
                 child: Icon(
                   Icons.file_copy_outlined,
-                  color: active_id == 4 ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary
+                  color: activeId == 4 ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary
                 )
               )
             )

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'package:kittymail/pages/draft_page.dart';
-// import 'package:kittymail/pages/recieved_page.dart';
+import 'package:kittymail/pages/recieved_page.dart';
+import 'package:kittymail/navigator_keys.dart';
+import 'package:kittymail/side_bar.dart';
+import 'package:kittymail/routes.dart';
 import 'package:kittymail/themes.dart';
 
 void main() {
@@ -27,7 +29,25 @@ class MainApp extends StatelessWidget {
       ],
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
-      home: DraftPage()
+      home: Scaffold(
+        backgroundColor: lightTheme.colorScheme.surface,
+        body: Row(
+          children: [
+            SideBar(activeId: 1),
+
+            Expanded(
+              flex: 1,
+              child: Navigator(
+                observers: [
+                  HeroController()
+                ],
+                key: pageNavigatorKey,
+                onGenerateRoute: (settings) => pageRoute(RecievedPage()),
+              ),
+            )
+          ],
+        )
+      )
     );
   }
 }
