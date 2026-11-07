@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+
+import 'package:kittymail/profile_picture.dart';
 import 'package:kittymail/mail_list.dart';
 import 'package:kittymail/side_bar.dart';
+
 
 class RecievedPage extends StatelessWidget {
   const RecievedPage({super.key});
@@ -13,7 +16,7 @@ class RecievedPage extends StatelessWidget {
         children: [
           Hero(
             tag: 'side_bar',
-            child: SideBar()
+            child: SideBar(active_id: 1)
           ),
 
           Expanded(
@@ -37,13 +40,9 @@ class RecievedPage extends StatelessWidget {
 
                       Spacer(),
 
-                      Container(
-                        height: 62,
-                        width: 62,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.secondary,
-                          borderRadius: BorderRadius.circular(50)
-                        ),
+                      Hero(
+                        tag: 'profile_picture', 
+                        child: ProfilePicture(size: 62)
                       )
                     ]
                   ),
