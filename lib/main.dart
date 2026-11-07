@@ -33,7 +33,7 @@ class MainApp extends StatelessWidget {
         backgroundColor: lightTheme.colorScheme.surface,
         body: Row(
           children: [
-            SideBar(activeId: 1),
+            SideBar(),
 
             Expanded(
               flex: 1,
