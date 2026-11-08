@@ -107,6 +107,7 @@ class Button extends StatelessWidget {
 
         child: InkWell(
           onTap: () {
+            if(active) return;
             callback();
 
             pageNavigatorKey.currentState?.pushReplacement(pageRoute(widget));
