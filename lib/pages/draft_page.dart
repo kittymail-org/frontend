@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
-import 'package:kittymail/profile_picture.dart';
+import 'package:kittymail/widgets/profile_picture.dart';
 
 final QuillController controller = QuillController.basic();
 

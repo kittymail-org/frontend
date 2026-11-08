@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:kittymail/utility/navigator_keys.dart';
 import 'package:kittymail/utility/routes.dart';
 
-import 'package:kittymail/mail_list.dart';
+import 'package:kittymail/widgets/mail_list.dart';
 
 
 class MailPage extends StatelessWidget {

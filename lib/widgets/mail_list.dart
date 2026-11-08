@@ -5,7 +5,7 @@ import 'package:kittymail/pages/mail_page.dart';
 import 'package:kittymail/utility/navigator_keys.dart';
 import 'package:kittymail/utility/routes.dart';
 
-import 'package:kittymail/profile_picture.dart';
+import 'package:kittymail/widgets/profile_picture.dart';
 
 class MailPreview extends StatelessWidget {
   final int activeMail;

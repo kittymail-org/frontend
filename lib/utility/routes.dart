@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:kittymail/mail.dart';
+import 'package:kittymail/widgets/mail.dart';
 
 Route mailRoute() {
   return PageRouteBuilder(

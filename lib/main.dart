@@ -8,7 +8,7 @@ import 'package:kittymail/utility/navigator_keys.dart';
 import 'package:kittymail/utility/routes.dart';
 import 'package:kittymail/utility/themes.dart';
 
-import 'package:kittymail/side_bar.dart';
+import 'package:kittymail/widgets/side_bar.dart';
 
 void main() {
   runApp(const MainApp());
