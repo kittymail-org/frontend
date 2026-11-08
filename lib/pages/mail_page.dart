@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:kittymail/animations.dart';
+import 'package:kittymail/navigator_keys.dart';
 import 'package:kittymail/mail_list.dart';
-import 'package:kittymail/side_bar.dart';
+import 'package:kittymail/routes.dart';
+
 
 class MailPage extends StatelessWidget {
   final int activeMail;
@@ -13,30 +14,22 @@ class MailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
-      body: Row(
-        children: [
-          Hero(
-            tag: 'side_bar',
-            child: SideBar()
-          ),
-          Expanded(
-            flex: 1,
-            child: Container(
-              padding: EdgeInsets.all(24),
-              child: Row(
-                spacing: 16,
-                children: [
-                  LeftSection(activeMail),
+      body: Padding(
+        padding: EdgeInsets.all(24),
+        child: Row(
+          spacing: 16,
+          children: [
+            LeftSection(activeMail),
 
-                  Expanded(
-                    flex: 1,
-                    child: MailApp()
-                  )
-                ]
+            Expanded(
+              flex: 1,
+              child: Navigator(
+                key: mailNavigatorKey,
+                onGenerateRoute: (settings) => mailRoute(),
               )
             )
-          )
-        ],
+          ]
+        )
       )
     );
   }
@@ -90,20 +83,6 @@ class LeftSection extends StatelessWidget {
           )
         ],
       ),
-    );
-  }
-}
-
-class MailApp extends StatelessWidget {
-  const MailApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      navigatorKey: mailNavigatorKey,
-      theme: Theme.of(context),
-      onGenerateRoute: (settings) => mailRoute()
     );
   }
 }

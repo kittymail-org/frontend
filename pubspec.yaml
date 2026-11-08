@@ -11,9 +11,12 @@ environment:
   sdk: ^3.13.7
 
 dependencies:
+  flutter_localizations:
+    sdk: flutter
   flutter:
     sdk: flutter
   google_fonts: ^9.0.0
+  flutter_quill: ^11.6.0
 
 dev_dependencies:
   flutter_test:

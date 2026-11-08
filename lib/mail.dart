@@ -1,20 +1,6 @@
 import 'package:flutter/material.dart';
 
-class ProfilePicture extends StatelessWidget {
-  const ProfilePicture({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 44,
-      width: 44,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.secondary,
-        borderRadius: BorderRadius.circular(22)
-      ),
-    );
-  }
-}
+import 'package:kittymail/profile_picture.dart';
 
 class Mail extends StatelessWidget {
   Mail({super.key});
@@ -48,7 +34,7 @@ class Mail extends StatelessWidget {
             Row(
               spacing: 12,
               children: [
-                ProfilePicture(),
+                ProfilePicture(size: 48),
 
                 Container(
                   padding: EdgeInsets.symmetric(vertical: 2),

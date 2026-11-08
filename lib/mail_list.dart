@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-
 import 'package:kittymail/pages/mail_page.dart';
-import 'package:kittymail/mail.dart';
-import 'package:kittymail/animations.dart';
 
-final GlobalKey<NavigatorState> mailNavigatorKey = GlobalKey<NavigatorState>();
+import 'package:kittymail/profile_picture.dart';
+import 'package:kittymail/navigator_keys.dart';
+import 'package:kittymail/routes.dart';
 
 class MailPreview extends StatelessWidget {
   final int activeMail;
@@ -46,7 +45,7 @@ class MailPreview extends StatelessWidget {
                   return;
                 }
 
-                Navigator.of(context).push(mailPageRoute());
+                pageNavigatorKey.currentState?.push(pageRoute(MailPage(mailPreview['mail_id'])));
               },
 
               splashColor: Theme.of(context).colorScheme.secondary,
@@ -58,7 +57,7 @@ class MailPreview extends StatelessWidget {
                 child: Row(
                   spacing: 12,
                   children: [
-                    ProfilePicture(),
+                    ProfilePicture(size: 44),
 
                     Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -87,31 +86,6 @@ class MailPreview extends StatelessWidget {
               )
             )
           )
-        );
-      },
-    );
-  }
-
-  Route mailPageRoute() {
-    return PageRouteBuilder(
-      pageBuilder: (context, animation, secondaryAnimation) => MailPage(mailPreview['mail_id']),
-      transitionDuration: const Duration(milliseconds: 650),
-      reverseTransitionDuration: const Duration(milliseconds: 650),
-      transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        final curved = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeInOutQuad,
-          reverseCurve: Curves.easeInOutQuad
-        );
-
-        final slide = Tween<Offset>(
-          begin: const Offset(1.0, 0.0),
-          end: Offset.zero
-        ).animate(curved);
-
-        return SlideTransition(
-            position: slide,
-            child: child
         );
       },
     );

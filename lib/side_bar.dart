@@ -1,7 +1,20 @@
 import 'package:flutter/material.dart';
 
-class SideBar extends StatelessWidget {
+import 'package:kittymail/pages/recieved_page.dart';
+import 'package:kittymail/pages/draft_page.dart';
+
+import 'package:kittymail/navigator_keys.dart';
+import 'package:kittymail/routes.dart';
+
+class SideBar extends StatefulWidget {
   const SideBar({super.key});
+
+  @override
+  State<SideBar> createState() => _SideBarState();
+}
+
+class _SideBarState extends State<SideBar> {
+  int activeId = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -12,18 +25,7 @@ class SideBar extends StatelessWidget {
       child: Column(
         spacing: 20,
         children: [
-          Container(
-            height: 56,
-            width: 62,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Theme.of(context).colorScheme.secondary,
-            ),
-            child: Icon(
-              Icons.inbox_outlined,
-              color: Theme.of(context).colorScheme.surface
-            )
-          ),
+          Button(widget: RecievedPage(), icon: Icons.inbox_outlined, active: activeId == 1, callback: () => {setState(() => activeId = 1)}),
 
           Container(
             height: 56,
@@ -51,18 +53,7 @@ class SideBar extends StatelessWidget {
             )
           ),
 
-          Container(
-            height: 56,
-            width: 62,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Theme.of(context).colorScheme.surface,
-            ),
-            child: Icon(
-              Icons.file_copy_outlined,
-              color: Theme.of(context).colorScheme.tertiary
-            )
-          ),
+          Button(widget: DraftPage(), icon: Icons.file_copy_outlined, active: activeId == 4, callback: () => {setState(() => activeId = 4)}),
 
           Spacer(),
 
@@ -90,6 +81,46 @@ class SideBar extends StatelessWidget {
           )
         ],
       ),
+    );
+  }
+}
+
+class Button extends StatelessWidget {
+  final Widget widget;
+  final IconData icon;
+  final bool active;
+  final VoidCallback callback;
+
+  const Button({super.key, required this.widget, required this.icon, required this.active, required this.callback});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: Ink(
+        height: 56,
+        width: 62,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          color: active ? Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.surface,
+        ),
+
+        child: InkWell(
+          onTap: () {
+            callback();
+
+            pageNavigatorKey.currentState?.pushReplacement(pageRoute(widget));
+          },
+          borderRadius: BorderRadius.circular(16),
+          highlightColor: Theme.of(context).colorScheme.secondary,
+          splashColor: Theme.of(context).colorScheme.secondary,
+
+          child: Icon(
+            icon,
+            color: active ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary
+          )
+        )
+      )
     );
   }
 }
