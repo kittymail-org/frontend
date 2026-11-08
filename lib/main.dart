@@ -3,10 +3,12 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:kittymail/pages/recieved_page.dart';
-import 'package:kittymail/navigator_keys.dart';
+
+import 'package:kittymail/utility/navigator_keys.dart';
+import 'package:kittymail/utility/routes.dart';
+import 'package:kittymail/utility/themes.dart';
+
 import 'package:kittymail/side_bar.dart';
-import 'package:kittymail/routes.dart';
-import 'package:kittymail/themes.dart';
 
 void main() {
   runApp(const MainApp());
