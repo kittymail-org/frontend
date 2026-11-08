@@ -61,23 +61,27 @@ class MailPreview extends StatelessWidget {
                   children: [
                     ProfilePicture(size: 44),
 
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          mailPreview['sender'],
-                          style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
-                        ),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            mailPreview['sender'],
+                            style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1
+                          ),
 
-                        Text(
-                          mailPreview['title'],
-                          style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
-                        ),
-                      ],
+                          Text(
+                            mailPreview['title'],
+                            style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1
+                          ),
+                        ],
+                      )
                     ),
-                  
-                    Spacer(),
 
                     Text(
                       'Date',
@@ -109,8 +113,8 @@ class _MailListState extends State<MailList> {
   static const List<Map> mailPreviewListTemp = [
     {
       'mail_id': 1,
-      'sender': 'Example Sender 1',
-      'title': 'Example Title 1'
+      'sender': 'Example Sender 1DWDDAAAAAAAAAAAAAAAAAAAAAAAAA',
+      'title': 'Example Title 11DWDDAAAAAAAAAAAAAAAAAAAAAAAAA'
     },
     {
       'mail_id': 2,

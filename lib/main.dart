@@ -49,7 +49,6 @@ class MainApp extends StatelessWidget {
               children: [
                 SideBar(),
                 Expanded(
-                  flex: 1,
                   child: Navigator(
                     observers: [
                       HeroController(),

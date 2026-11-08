@@ -23,7 +23,6 @@ class MailPage extends StatelessWidget {
             LeftSection(activeMail),
 
             Expanded(
-              flex: 1,
               child: Navigator(
                 key: mailNavigatorKey,
                 onGenerateRoute: (settings) => mailRoute(),
@@ -47,6 +46,7 @@ class LeftSection extends StatelessWidget {
       width: 326,
 
       child: Column(
+        // crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 16,
         children: [
           Hero(
@@ -76,7 +76,6 @@ class LeftSection extends StatelessWidget {
           ),
 
           Expanded(
-            flex: 1,
             child: Hero(
               tag: 'mail_list', 
               child: MailList(activeMail, true)

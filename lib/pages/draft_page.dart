@@ -36,7 +36,6 @@ class DraftPage extends StatelessWidget {
             ),
 
             Expanded(
-              flex: 1,
               child: Container(
                 decoration: BoxDecoration(
                   border: BoxBorder.all(
@@ -86,7 +85,6 @@ class DraftPage extends StatelessWidget {
                     ),
 
                     Expanded(
-                      flex: 1,
                       child: Padding(
                         padding: EdgeInsets.all(10),
                         child: Column(
@@ -99,7 +97,6 @@ class DraftPage extends StatelessWidget {
                             CustomTextField(title: 'UDW'),
 
                             Expanded(
-                              flex: 1,
                               child: QuillEditor.basic(
                                 controller: controller,
                                 config: const QuillEditorConfig(
