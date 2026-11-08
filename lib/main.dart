@@ -33,23 +33,36 @@ class MainApp extends StatelessWidget {
       theme: lightTheme,
       home: Scaffold(
         backgroundColor: lightTheme.colorScheme.surface,
-        body: Row(
-          children: [
-            SideBar(),
-
-            Expanded(
-              flex: 1,
-              child: Navigator(
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < 1000) {
+              return Navigator(
                 observers: [
-                  HeroController()
+                  HeroController(),
                 ],
                 key: pageNavigatorKey,
                 onGenerateRoute: (settings) => pageRoute(RecievedPage()),
-              ),
-            )
-          ],
-        )
-      )
+              );
+            }
+
+            return Row(
+              children: [
+                SideBar(),
+                Expanded(
+                  flex: 1,
+                  child: Navigator(
+                    observers: [
+                      HeroController(),
+                    ],
+                    key: pageNavigatorKey,
+                    onGenerateRoute: (settings) => pageRoute(RecievedPage()),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }
