@@ -1,3 +1,4 @@
+import 'package:enough_mail/smtp.dart';
 import 'package:flutter/material.dart';
 
 import 'package:kittymail/utility/navigator_keys.dart';
@@ -7,12 +8,17 @@ import 'package:kittymail/widgets/mail_list.dart';
 
 
 class MailPage extends StatelessWidget {
-  final int activeMail;
+  final int? activeMessage;
+  final List<MimeMessage>? messages;
 
-  const MailPage(this.activeMail, {super.key});
+  const MailPage({super.key, this.activeMessage, this.messages});
 
   @override
   Widget build(BuildContext context) {
+    if(activeMessage == null) {
+      return const Placeholder();
+    }
+
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: Padding(
@@ -20,7 +26,7 @@ class MailPage extends StatelessWidget {
         child: Row(
           spacing: 16,
           children: [
-            LeftSection(activeMail),
+            LeftSection(activeMessage: activeMessage!, messages: messages,),
 
             Expanded(
               child: Navigator(
@@ -36,9 +42,10 @@ class MailPage extends StatelessWidget {
 }
 
 class LeftSection extends StatelessWidget {
-  final int activeMail;
+  final int activeMessage;
+  final List<MimeMessage>? messages;
 
-  const LeftSection(this.activeMail, {super.key});
+  const LeftSection({super.key, required this.activeMessage, this.messages});
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +85,7 @@ class LeftSection extends StatelessWidget {
           Expanded(
             child: Hero(
               tag: 'mail_list', 
-              child: MailList(activeMail, true)
+              child: MailList(activeMessage: activeMessage, useNavigatorKey: true, messages: messages)
             )
           )
         ],

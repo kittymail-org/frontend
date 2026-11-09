@@ -1,23 +1,26 @@
+import 'package:enough_mail/smtp.dart';
 import 'package:flutter/material.dart';
 
 import 'package:kittymail/pages/mail_page.dart';
 
 import 'package:kittymail/utility/navigator_keys.dart';
 import 'package:kittymail/utility/routes.dart';
+import 'package:kittymail/utility/imap.dart';
 
 import 'package:kittymail/widgets/profile_picture.dart';
 
 class MailPreview extends StatelessWidget {
-  final int activeMail;
-  final Map mailPreview;
+  final int? activeMessage;
+  final MimeMessage message;
+  final List<MimeMessage> messages;
   final bool useNavigatorKey;
-  final VoidCallback onSelected;
+  final VoidCallback callback;
 
-  const MailPreview(this.activeMail, this.mailPreview, this.useNavigatorKey, this.onSelected, {super.key});
+  const MailPreview({super.key, this.activeMessage, required this.messages, required this.message, required this.useNavigatorKey, required this.callback});
 
   @override
   Widget build(BuildContext context) {
-    final bool isActive = activeMail == mailPreview['mail_id'];
+    final bool isActive = activeMessage == message.uid;
     final Color color = isActive ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.surface;
 
     return LayoutBuilder(
@@ -38,16 +41,16 @@ class MailPreview extends StatelessWidget {
             ),
             child: InkWell(
               onTap: () {
-                if (activeMail == mailPreview['mail_id']) return;
+                if (isActive) return;
 
-                onSelected();
+                callback();
                 if(useNavigatorKey == true) {
                   mailNavigatorKey.currentState?.push(mailRoute());
 
                   return;
                 }
 
-                pageNavigatorKey.currentState?.push(pageRoute(MailPage(mailPreview['mail_id'])));
+                pageNavigatorKey.currentState?.push(pageRoute(MailPage(activeMessage: message.uid, messages: messages)));
               },
 
               splashColor: Theme.of(context).colorScheme.secondary,
@@ -67,14 +70,14 @@ class MailPreview extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            mailPreview['sender'],
+                            message.sender.toString(),
                             style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1
                           ),
 
                           Text(
-                            mailPreview['title'],
+                            message.decodeSubject().toString(),
                             style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1
@@ -99,49 +102,34 @@ class MailPreview extends StatelessWidget {
 }
 
 class MailList extends StatefulWidget {
-  final int activeMail;
+  final int? activeMessage;
   final bool useNavigatorKey;
-  const MailList(this.activeMail, this.useNavigatorKey, {super.key});
+  final List<MimeMessage>? messages;
+  const MailList({super.key, required this.activeMessage, required this.useNavigatorKey, this.messages});
 
   @override
   State<MailList> createState() => _MailListState();
 }
 
 class _MailListState extends State<MailList> {
-  int? activeMail;
+  late Future<List<MimeMessage>> messagesFuture;
+  int? activeMessage;
 
-  static const List<Map> mailPreviewListTemp = [
-    {
-      'mail_id': 1,
-      'sender': 'Example Sender 1DWDDAAAAAAAAAAAAAAAAAAAAAAAAA',
-      'title': 'Example Title 11DWDDAAAAAAAAAAAAAAAAAAAAAAAAA'
-    },
-    {
-      'mail_id': 2,
-      'sender': 'Example Sender 2',
-      'title': 'Example Title 2'
-    },
-    {
-      'mail_id': 3,
-      'sender': 'Example Sender 3',
-      'title': 'Example Title 3'
-    },
-  ];
-
-  List<Widget> createMailPreviews(List<Map> mailPreviewList, bool useNavigatorKey) {
+  List<Widget> createMailPreviews(List<MimeMessage> messages, bool useNavigatorKey) {
     return [
-      for(final mailPreview in mailPreviewList)
+      for(final message in messages)
         MailPreview(
-          activeMail ?? widget.activeMail,
-          mailPreview,
-          useNavigatorKey,
-          () => setState(() => activeMail = mailPreview['mail_id'])
+          messages: messages,
+
+          activeMessage: activeMessage ?? widget.activeMessage,
+          message: message,
+          useNavigatorKey: useNavigatorKey,
+          callback: () => setState(() => activeMessage = message.uid)
         ),
     ];
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget previewList(List<MimeMessage> messages) {
     return Container(
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -173,10 +161,56 @@ class _MailListState extends State<MailList> {
 
           Column(
             spacing: 12,
-            children: createMailPreviews(mailPreviewListTemp, widget.useNavigatorKey),
+            children: createMailPreviews(messages, widget.useNavigatorKey),
           )
         ]
       )
+    );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    const ImapService imap = ImapService('testusername', 'testpassword');
+    messagesFuture = imap.getMessages(); 
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    print(widget.messages);
+
+    if(widget.messages != null) {
+      return previewList(widget.messages!);
+    }
+
+    return FutureBuilder(
+      future: messagesFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
+        }
+
+        // Error
+        if (snapshot.hasError) {
+          return Center(
+            child: Text('Error: ${snapshot.error}'),
+          );
+        }
+
+        // No messages
+        if (!snapshot.hasData || snapshot.data!.isEmpty) {
+          return const Center(
+            child: Text('No emails found'),
+          );
+        }
+
+        final messages = snapshot.data!;
+
+        return previewList(messages);
+      }
     );
   }
 }
