@@ -8,17 +8,13 @@ import 'package:kittymail/widgets/mail_list.dart';
 
 
 class MailPage extends StatelessWidget {
-  final int? activeMessage;
+  final MimeMessage activeMessage;
   final List<MimeMessage>? messages;
 
-  const MailPage({super.key, this.activeMessage, this.messages});
+  const MailPage({super.key, required this.activeMessage, this.messages});
 
   @override
   Widget build(BuildContext context) {
-    if(activeMessage == null) {
-      return const Placeholder();
-    }
-
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: Padding(
@@ -26,12 +22,12 @@ class MailPage extends StatelessWidget {
         child: Row(
           spacing: 16,
           children: [
-            LeftSection(activeMessage: activeMessage!, messages: messages,),
+            LeftSection(activeMessage: activeMessage.uid!, messages: messages,),
 
             Expanded(
               child: Navigator(
                 key: mailNavigatorKey,
-                onGenerateRoute: (settings) => mailRoute(),
+                onGenerateRoute: (settings) => mailRoute(activeMessage),
               )
             )
           ]
@@ -85,7 +81,7 @@ class LeftSection extends StatelessWidget {
           Expanded(
             child: Hero(
               tag: 'mail_list', 
-              child: MailList(activeMessage: activeMessage, useNavigatorKey: true, messages: messages)
+              child: MailList(activeMessage: activeMessage, changePages: false, messages: messages)
             )
           )
         ],

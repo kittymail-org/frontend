@@ -14,10 +14,7 @@ class ImapService {
     try {
       await client.connectToServer(host, port, isSecure: false);
       await client.login(user, password);
-
-      final mailboxes = await client.listMailboxes();
-      print('mailboxes: $mailboxes');
-
+      
       await client.selectInbox();
       final fetchResult = await client.fetchRecentMessages(messageCount: 3, criteria: 'BODY.PEEK[]');
 

@@ -1,3 +1,4 @@
+import 'package:enough_mail/imap.dart';
 import 'package:enough_mail/smtp.dart';
 import 'package:flutter/material.dart';
 
@@ -12,11 +13,9 @@ import 'package:kittymail/widgets/profile_picture.dart';
 class MailPreview extends StatelessWidget {
   final int? activeMessage;
   final MimeMessage message;
-  final List<MimeMessage> messages;
-  final bool useNavigatorKey;
   final VoidCallback callback;
 
-  const MailPreview({super.key, this.activeMessage, required this.messages, required this.message, required this.useNavigatorKey, required this.callback});
+  const MailPreview({super.key, this.activeMessage, required this.message, required this.callback});
 
   @override
   Widget build(BuildContext context) {
@@ -44,13 +43,6 @@ class MailPreview extends StatelessWidget {
                 if (isActive) return;
 
                 callback();
-                if(useNavigatorKey == true) {
-                  mailNavigatorKey.currentState?.push(mailRoute());
-
-                  return;
-                }
-
-                pageNavigatorKey.currentState?.push(pageRoute(MailPage(activeMessage: message.uid, messages: messages)));
               },
 
               splashColor: Theme.of(context).colorScheme.secondary,
@@ -103,9 +95,9 @@ class MailPreview extends StatelessWidget {
 
 class MailList extends StatefulWidget {
   final int? activeMessage;
-  final bool useNavigatorKey;
+  final bool changePages;
   final List<MimeMessage>? messages;
-  const MailList({super.key, required this.activeMessage, required this.useNavigatorKey, this.messages});
+  const MailList({super.key, required this.activeMessage, required this.changePages, this.messages});
 
   @override
   State<MailList> createState() => _MailListState();
@@ -115,21 +107,70 @@ class _MailListState extends State<MailList> {
   late Future<List<MimeMessage>> messagesFuture;
   int? activeMessage;
 
-  List<Widget> createMailPreviews(List<MimeMessage> messages, bool useNavigatorKey) {
-    return [
-      for(final message in messages)
-        MailPreview(
-          messages: messages,
-
+  Widget buildPreviews(List<MimeMessage> messages) {
+    return ListView.separated(
+      separatorBuilder: (_, _) => SizedBox( height: 12 ),
+      itemBuilder: (_, index) { 
+        MimeMessage message = messages[index];
+        return MailPreview(
           activeMessage: activeMessage ?? widget.activeMessage,
           message: message,
-          useNavigatorKey: useNavigatorKey,
-          callback: () => setState(() => activeMessage = message.uid)
-        ),
-    ];
+          callback: () {
+            setState(() => activeMessage = message.uid);
+
+            if(widget.changePages) {
+              pageNavigatorKey.currentState?.push(pageRoute(MailPage(activeMessage: message, messages: messages)));
+              return;
+            }
+
+            mailNavigatorKey.currentState?.push(mailRoute(message));
+          }
+        );
+      },
+
+      itemCount: messages.length,
+    );
   }
 
-  Widget previewList(List<MimeMessage> messages) {
+  Widget buildList(List<MimeMessage>? messages) {
+    if (messages == null) {
+      const ImapService imap = ImapService('testusername', 'testpassword');
+      messagesFuture = imap.getMessages(); 
+
+      return FutureBuilder(
+        future: messagesFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          // Error
+          if (snapshot.hasError) {
+            return Center(
+              child: Text('Error: ${snapshot.error}'),
+            );
+          }
+
+          // No messages
+          if (!snapshot.hasData || snapshot.data!.isEmpty) {
+            return const Center(
+              child: Text('No emails found'),
+            );
+          }
+
+          messages = snapshot.data!;
+          return buildPreviews(messages!);
+        }
+      );
+    }
+
+    return buildPreviews(messages);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -159,58 +200,11 @@ class _MailListState extends State<MailList> {
 
           ),
 
-          Column(
-            spacing: 12,
-            children: createMailPreviews(messages, widget.useNavigatorKey),
+          Expanded(
+            child: buildList(widget.messages) 
           )
         ]
       )
-    );
-  }
-
-  @override
-  void initState() {
-    super.initState();
-
-    const ImapService imap = ImapService('testusername', 'testpassword');
-    messagesFuture = imap.getMessages(); 
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    print(widget.messages);
-
-    if(widget.messages != null) {
-      return previewList(widget.messages!);
-    }
-
-    return FutureBuilder(
-      future: messagesFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(
-            child: CircularProgressIndicator(),
-          );
-        }
-
-        // Error
-        if (snapshot.hasError) {
-          return Center(
-            child: Text('Error: ${snapshot.error}'),
-          );
-        }
-
-        // No messages
-        if (!snapshot.hasData || snapshot.data!.isEmpty) {
-          return const Center(
-            child: Text('No emails found'),
-          );
-        }
-
-        final messages = snapshot.data!;
-
-        return previewList(messages);
-      }
     );
   }
 }
