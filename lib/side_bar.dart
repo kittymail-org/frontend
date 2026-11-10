@@ -25,10 +25,10 @@ class _SideBarState extends State<SideBar> {
       child: Column(
         spacing: 20,
         children: [
-          Button(widget: RecievedPage(), icon: Icons.inbox_outlined, active: activeId == 1, callback: () => {setState(() => activeId = 1)}),
+          Button(widget: RecievedPage(), icon: Icons.inbox_outlined, active: false, callback: () => {setState(() => activeId = 1)}),
 
           Container(
-            height: 56,
+            height: 62,
             width: 62,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
@@ -41,7 +41,7 @@ class _SideBarState extends State<SideBar> {
           ),
 
           Container(
-            height: 56,
+            height: 62,
             width: 62,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
@@ -53,10 +53,6 @@ class _SideBarState extends State<SideBar> {
             )
           ),
 
-          Button(widget: DraftPage(), icon: Icons.file_copy_outlined, active: activeId == 4, callback: () => {setState(() => activeId = 4)}),
-
-          Spacer(),
-
           Container(
             height: 62,
             width: 62,
@@ -64,21 +60,15 @@ class _SideBarState extends State<SideBar> {
               borderRadius: BorderRadius.circular(16),
               color: Theme.of(context).colorScheme.surface,
             ),
-            child: Center(
-              child: Container(
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: Theme.of(context).colorScheme.secondary,
-                ),
-                child: Icon(
-                  Icons.add,
-                  color: Theme.of(context).colorScheme.surface
-                )
-              )
+            child: Icon(
+              Icons.file_copy_outlined,
+              color: Theme.of(context).colorScheme.tertiary
             )
-          )
+          ),
+
+          Spacer(),
+
+          Button(widget: DraftPage(), icon: Icons.add_circle , active: activeId == 5, callback: () => {setState(() => activeId = 5)}),
         ],
       ),
     );
@@ -98,7 +88,7 @@ class Button extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: Ink(
-        height: 56,
+        height: 62,
         width: 62,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
@@ -118,7 +108,8 @@ class Button extends StatelessWidget {
 
           child: Icon(
             icon,
-            color: active ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary
+            color: active ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary,
+            size: 30,
           )
         )
       )
