@@ -35,8 +35,9 @@ class _SideBarState extends State<SideBar> {
               color: Theme.of(context).colorScheme.surface,
             ),
             child: Icon(
-              Icons.send_outlined,
-              color: Theme.of(context).colorScheme.tertiary
+              Icons.near_me_outlined,
+              color: Theme.of(context).colorScheme.tertiary,
+              size: 30,
             )
           ),
 
@@ -48,8 +49,9 @@ class _SideBarState extends State<SideBar> {
               color: Theme.of(context).colorScheme.surface,
             ),
             child: Icon(
-              Icons.warning_outlined,
-              color: Theme.of(context).colorScheme.tertiary
+              Icons.description_outlined,
+              color: Theme.of(context).colorScheme.tertiary,
+              size: 30,
             )
           ),
 
@@ -61,8 +63,9 @@ class _SideBarState extends State<SideBar> {
               color: Theme.of(context).colorScheme.surface,
             ),
             child: Icon(
-              Icons.file_copy_outlined,
-              color: Theme.of(context).colorScheme.tertiary
+              Icons.error_outline,
+              color: Theme.of(context).colorScheme.tertiary,
+              size: 30,
             )
           ),
 
