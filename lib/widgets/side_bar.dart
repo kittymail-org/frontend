@@ -25,37 +25,7 @@ class _SideBarState extends State<SideBar> {
       child: Column(
         spacing: 20,
         children: [
-          Button(widget: RecievedPage(), icon: Icons.inbox_outlined, active: activeId == 1, callback: () => {setState(() => activeId = 1)}),
-
-          Container(
-            height: 56,
-            width: 62,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Theme.of(context).colorScheme.surface,
-            ),
-            child: Icon(
-              Icons.send_outlined,
-              color: Theme.of(context).colorScheme.tertiary
-            )
-          ),
-
-          Container(
-            height: 56,
-            width: 62,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Theme.of(context).colorScheme.surface,
-            ),
-            child: Icon(
-              Icons.warning_outlined,
-              color: Theme.of(context).colorScheme.tertiary
-            )
-          ),
-
-          Button(widget: DraftPage(), icon: Icons.file_copy_outlined, active: activeId == 4, callback: () => {setState(() => activeId = 4)}),
-
-          Spacer(),
+          Button(widget: RecievedPage(), icon: Icons.inbox_outlined, active: activeId == 1, callback: () => {setState(() => activeId = 1)}, allowReactivation: true,),
 
           Container(
             height: 62,
@@ -64,21 +34,44 @@ class _SideBarState extends State<SideBar> {
               borderRadius: BorderRadius.circular(16),
               color: Theme.of(context).colorScheme.surface,
             ),
-            child: Center(
-              child: Container(
-                height: 40,
-                width: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: Theme.of(context).colorScheme.secondary,
-                ),
-                child: Icon(
-                  Icons.add,
-                  color: Theme.of(context).colorScheme.surface
-                )
-              )
+            child: Icon(
+              Icons.near_me_outlined,
+              color: Theme.of(context).colorScheme.tertiary,
+              size: 30,
             )
-          )
+          ),
+
+          Container(
+            height: 62,
+            width: 62,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: Theme.of(context).colorScheme.surface,
+            ),
+            child: Icon(
+              Icons.description_outlined,
+              color: Theme.of(context).colorScheme.tertiary,
+              size: 30,
+            )
+          ),
+
+          Container(
+            height: 62,
+            width: 62,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: Theme.of(context).colorScheme.surface,
+            ),
+            child: Icon(
+              Icons.error_outline,
+              color: Theme.of(context).colorScheme.tertiary,
+              size: 30,
+            )
+          ),
+
+          Spacer(),
+
+          Button(widget: DraftPage(), icon: Icons.add_circle , active: activeId == 5, callback: () => {setState(() => activeId = 5)}),
         ],
       ),
     );
@@ -90,15 +83,16 @@ class Button extends StatelessWidget {
   final IconData icon;
   final bool active;
   final VoidCallback callback;
+  final bool? allowReactivation;
 
-  const Button({super.key, required this.widget, required this.icon, required this.active, required this.callback});
+  const Button({super.key, required this.widget, required this.icon, required this.active, required this.callback, this.allowReactivation});
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
       child: Ink(
-        height: 56,
+        height: 62,
         width: 62,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
@@ -107,6 +101,7 @@ class Button extends StatelessWidget {
 
         child: InkWell(
           onTap: () {
+            if(active && allowReactivation != true) return;
             callback();
 
             pageNavigatorKey.currentState?.pushReplacement(pageRoute(widget));
@@ -117,7 +112,8 @@ class Button extends StatelessWidget {
 
           child: Icon(
             icon,
-            color: active ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary
+            color: active ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary,
+            size: 30,
           )
         )
       )
