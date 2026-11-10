@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:kittymail/profile_picture.dart';
-import 'package:kittymail/mail_list.dart';
+import 'package:kittymail/widgets/profile_picture.dart';
+import 'package:kittymail/widgets/mail_list.dart';
 
 class RecievedPage extends StatelessWidget {
   const RecievedPage({super.key});
@@ -36,10 +36,9 @@ class RecievedPage extends StatelessWidget {
             ),
 
             Expanded(
-              flex: 1,
               child: Hero(
                 tag: 'mail_list', 
-                child: MailList(-1, false)
+                child: MailList(activeMessage: -1, changePages: true)
               )
             )
           ]

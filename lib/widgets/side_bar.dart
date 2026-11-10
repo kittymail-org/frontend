@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:kittymail/pages/recieved_page.dart';
 import 'package:kittymail/pages/draft_page.dart';
 
-import 'package:kittymail/navigator_keys.dart';
-import 'package:kittymail/routes.dart';
+import 'package:kittymail/utility/navigator_keys.dart';
+import 'package:kittymail/utility/routes.dart';
 
 class SideBar extends StatefulWidget {
   const SideBar({super.key});

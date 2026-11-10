@@ -1,9 +1,12 @@
+import 'package:enough_mail/smtp.dart';
 import 'package:flutter/material.dart';
 
-import 'package:kittymail/profile_picture.dart';
+import 'package:kittymail/widgets/profile_picture.dart';
 
 class Mail extends StatelessWidget {
-  Mail({super.key});
+  final MimeMessage message;
+
+  Mail({super.key, required this.message});
 
   final Map mailData = {
     'content': 'This is some example email content',
@@ -15,6 +18,9 @@ class Mail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String status = 'delivered';
+    status = message.isSeen ? 'seen' : status;
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Container(
@@ -43,12 +49,12 @@ class Mail extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        mailData['sender'],
+                        message.sender.toString(),
                         style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                       ),
 
                       Text(
-                        mailData['sender_name'],
+                        message.fromEmail.toString(),
                         style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
                       )
                     ],
@@ -67,7 +73,7 @@ class Mail extends StatelessWidget {
 
                   child: Center(
                     child: Text(
-                      'Status',
+                      status,
                       style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary)
                     )
                   )
@@ -83,7 +89,7 @@ class Mail extends StatelessWidget {
 
                   child: Center(
                     child: Text(
-                      'Date',
+                      message.decodeDate().toString(),
                       style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.onSecondary)
                     )
                   )
@@ -92,13 +98,13 @@ class Mail extends StatelessWidget {
             ),
 
             Text(
-              mailData['title'],
+              message.decodeSubject().toString(),
               style: Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
               textAlign: TextAlign.left
             ),
 
             Text(
-              'From: ${ mailData['sender'] } · To: Person2',
+              'From: ${ message.fromEmail.toString() } · To: ${ message.to.toString().replaceAll('[', '').replaceAll(']', '') }',
               style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
               textAlign: TextAlign.left
             ),
@@ -108,7 +114,7 @@ class Mail extends StatelessWidget {
             ),
 
             Text(
-              mailData['content'],
+              message.decodeContentMessage().toString(),
               style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.onSurface),
               textAlign: TextAlign.left
             ),
