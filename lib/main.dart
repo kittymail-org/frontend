@@ -3,10 +3,12 @@ import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:kittymail/pages/recieved_page.dart';
-import 'package:kittymail/navigator_keys.dart';
-import 'package:kittymail/side_bar.dart';
-import 'package:kittymail/routes.dart';
-import 'package:kittymail/themes.dart';
+
+import 'package:kittymail/utility/navigator_keys.dart';
+import 'package:kittymail/utility/routes.dart';
+import 'package:kittymail/utility/themes.dart';
+
+import 'package:kittymail/widgets/side_bar.dart';
 
 void main() {
   runApp(const MainApp());
@@ -31,23 +33,35 @@ class MainApp extends StatelessWidget {
       theme: lightTheme,
       home: Scaffold(
         backgroundColor: lightTheme.colorScheme.surface,
-        body: Row(
-          children: [
-            SideBar(),
-
-            Expanded(
-              flex: 1,
-              child: Navigator(
+        body: LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < 1000) {
+              return Navigator(
                 observers: [
-                  HeroController()
+                  HeroController(),
                 ],
                 key: pageNavigatorKey,
                 onGenerateRoute: (settings) => pageRoute(RecievedPage()),
-              ),
-            )
-          ],
-        )
-      )
+              );
+            }
+
+            return Row(
+              children: [
+                SideBar(),
+                Expanded(
+                  child: Navigator(
+                    observers: [
+                      HeroController(),
+                    ],
+                    key: pageNavigatorKey,
+                    onGenerateRoute: (settings) => pageRoute(RecievedPage()),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }

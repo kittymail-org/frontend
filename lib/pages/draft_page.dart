@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
-import 'package:kittymail/profile_picture.dart';
+import 'package:kittymail/widgets/profile_picture.dart';
 
 final QuillController controller = QuillController.basic();
 
@@ -36,7 +36,6 @@ class DraftPage extends StatelessWidget {
             ),
 
             Expanded(
-              flex: 1,
               child: Container(
                 decoration: BoxDecoration(
                   border: BoxBorder.all(
@@ -86,7 +85,6 @@ class DraftPage extends StatelessWidget {
                     ),
 
                     Expanded(
-                      flex: 1,
                       child: Padding(
                         padding: EdgeInsets.all(10),
                         child: Column(
@@ -99,7 +97,6 @@ class DraftPage extends StatelessWidget {
                             CustomTextField(title: 'UDW'),
 
                             Expanded(
-                              flex: 1,
                               child: QuillEditor.basic(
                                 controller: controller,
                                 config: const QuillEditorConfig(

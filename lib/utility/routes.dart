@@ -1,10 +1,11 @@
+import 'package:enough_mail/smtp.dart';
 import 'package:flutter/material.dart';
 
-import 'package:kittymail/mail.dart';
+import 'package:kittymail/widgets/mail.dart';
 
-Route mailRoute() {
+Route mailRoute(MimeMessage message) {
   return PageRouteBuilder(
-    pageBuilder: (context, animation, secondaryAnimation) => Mail(),
+    pageBuilder: (context, animation, secondaryAnimation) => Mail(message: message),
     transitionDuration: const Duration(milliseconds: 500),
     reverseTransitionDuration: const Duration(milliseconds: 500),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {

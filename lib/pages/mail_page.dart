@@ -1,14 +1,17 @@
+import 'package:enough_mail/smtp.dart';
 import 'package:flutter/material.dart';
 
-import 'package:kittymail/navigator_keys.dart';
-import 'package:kittymail/mail_list.dart';
-import 'package:kittymail/routes.dart';
+import 'package:kittymail/utility/navigator_keys.dart';
+import 'package:kittymail/utility/routes.dart';
+
+import 'package:kittymail/widgets/mail_list.dart';
 
 
 class MailPage extends StatelessWidget {
-  final int activeMail;
+  final MimeMessage activeMessage;
+  final List<MimeMessage>? messages;
 
-  const MailPage(this.activeMail, {super.key});
+  const MailPage({super.key, required this.activeMessage, this.messages});
 
   @override
   Widget build(BuildContext context) {
@@ -19,13 +22,12 @@ class MailPage extends StatelessWidget {
         child: Row(
           spacing: 16,
           children: [
-            LeftSection(activeMail),
+            LeftSection(activeMessage: activeMessage.uid!, messages: messages,),
 
             Expanded(
-              flex: 1,
               child: Navigator(
                 key: mailNavigatorKey,
-                onGenerateRoute: (settings) => mailRoute(),
+                onGenerateRoute: (settings) => mailRoute(activeMessage),
               )
             )
           ]
@@ -36,9 +38,10 @@ class MailPage extends StatelessWidget {
 }
 
 class LeftSection extends StatelessWidget {
-  final int activeMail;
+  final int activeMessage;
+  final List<MimeMessage>? messages;
 
-  const LeftSection(this.activeMail, {super.key});
+  const LeftSection({super.key, required this.activeMessage, this.messages});
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +49,7 @@ class LeftSection extends StatelessWidget {
       width: 326,
 
       child: Column(
+        // crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 16,
         children: [
           Hero(
@@ -75,10 +79,9 @@ class LeftSection extends StatelessWidget {
           ),
 
           Expanded(
-            flex: 1,
             child: Hero(
               tag: 'mail_list', 
-              child: MailList(activeMail, true)
+              child: MailList(activeMessage: activeMessage, changePages: false, messages: messages)
             )
           )
         ],
