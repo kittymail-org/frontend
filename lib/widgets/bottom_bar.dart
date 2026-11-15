@@ -48,55 +48,68 @@ class _BottomBarState extends State<BottomBar> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 100,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-      decoration: BoxDecoration(
-        border: Border.all(
-          width: 1,
-          color: Theme.of(context).colorScheme.primary
-        ),
-        borderRadius: BorderRadius.circular(20)
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: ShaderMask(
-          shaderCallback: (bounds) {
-            return const LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-              colors: [
-                Colors.transparent,
-                Colors.black,
-                Colors.black,
-                Colors.transparent,
-              ],
-              stops: [0.0, 0.03, 0.97, 1.0],
-            ).createShader(bounds);
-          },
-          blendMode: BlendMode.dstIn,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: BottomBar.buttons.length + 2,
-            itemBuilder: (_, index) {
-              if (index == 0 || index == BottomBar.buttons.length + 1) {
-                return SizedBox(width: 0);
-              }
-
-              final buttonData = BottomBar.buttons[index - 1];
-
-              return NavigationBarButton(
-                widget: buttonData["widget"] as Widget,
-                icon: buttonData["icon"] as IconData,
-                active: activeId == index,
-                callback: () => setState(() => activeId = index),
-                allowReactivation: buttonData["reactivation"] as bool?,
-              );
-            },
-            separatorBuilder: (_, _) => const SizedBox(width: 10),
+    return 
+    LayoutBuilder(
+      builder: (context, constraints) {
+        return Container(
+          height: 100,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
+          decoration: BoxDecoration(
+            border: Border.all(
+              width: 1,
+              color: Theme.of(context).colorScheme.primary
+            ),
+            borderRadius: BorderRadius.circular(20)
           ),
-        )
-      )
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: ShaderMask(
+              shaderCallback: (bounds) {
+                return const LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: [
+                    Colors.transparent,
+                    Colors.black,
+                    Colors.black,
+                    Colors.transparent,
+                  ],
+                  stops: [0.0, 0.03, 0.97, 1.0],
+                ).createShader(bounds);
+              },
+              blendMode: BlendMode.dstIn,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: BottomBar.buttons.length + 2,
+                itemBuilder: (_, index) {
+                  if (index == 0 || index == BottomBar.buttons.length + 1) {
+                    return SizedBox(width: 0);
+                  }
+
+                  final buttonData = BottomBar.buttons[index - 1];
+
+                  return NavigationBarButton(
+                    widget: buttonData["widget"] as Widget,
+                    icon: buttonData["icon"] as IconData,
+                    active: activeId == index,
+                    callback: () => setState(() => activeId = index),
+                    allowReactivation: buttonData["reactivation"] as bool?,
+                  );
+                },
+                separatorBuilder: (_, index) {
+                  if(index == 0 || index == BottomBar.buttons.length + 1) {
+                    return SizedBox(width: 10);
+                  }
+                  double spacing = (constraints.maxWidth - (60 * BottomBar.buttons.length)) / BottomBar.buttons.length;
+                  spacing = spacing < 10 ? 10 : spacing;
+
+                  return SizedBox(width: spacing);
+                },
+              ),
+            )
+          )
+        );
+      },
     );
   }
 }
