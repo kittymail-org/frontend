@@ -5,6 +5,7 @@ import 'package:kittymail/utility/navigator_keys.dart';
 import 'package:kittymail/utility/routes.dart';
 
 import 'package:kittymail/widgets/mail_list.dart';
+import 'package:kittymail/widgets/profile_picture.dart';
 
 
 class MailPage extends StatelessWidget {
@@ -15,24 +16,71 @@ class MailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      body: Padding(
-        padding: EdgeInsets.all(24),
-        child: Row(
-          spacing: 16,
-          children: [
-            LeftSection(activeMessage: activeMessage.uid!, messages: messages,),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 1000) {
+          return Scaffold(
+            backgroundColor: Theme.of(context).colorScheme.surface,
+            body: Column(
+              spacing: 16,
+              children: [
+                TopSection(),
 
-            Expanded(
-              child: Navigator(
-                key: mailNavigatorKey,
-                onGenerateRoute: (settings) => mailRoute(activeMessage),
-              )
+                Expanded(
+                  child: Navigator(
+                    key: mailNavigatorKey,
+                    onGenerateRoute: (settings) => mailRoute(activeMessage),
+                  )
+                )
+              ]
             )
-          ]
+          );
+        }
+
+        return Scaffold(
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          body: Row(
+            spacing: 16,
+            children: [
+              LeftSection(activeMessage: activeMessage.uid!, messages: messages,),
+
+              Expanded(
+                child: Navigator(
+                  key: mailNavigatorKey,
+                  onGenerateRoute: (settings) => mailRoute(activeMessage),
+                )
+              )
+            ]
+          )
+        );
+      } 
+    );
+  }
+}
+
+class TopSection extends StatelessWidget {
+  const TopSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Hero(
+          tag: 'title',
+          child: Text(
+            'Kittymail',
+            style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+          )
+        ),
+        
+
+        Spacer(),
+
+        Hero(
+          tag: 'profile_picture', 
+          child: ProfilePicture(size: 62)
         )
-      )
+      ]
     );
   }
 }

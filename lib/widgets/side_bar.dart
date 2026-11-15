@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:kittymail/pages/recieved_page.dart';
 import 'package:kittymail/pages/draft_page.dart';
 
-import 'package:kittymail/utility/navigator_keys.dart';
-import 'package:kittymail/utility/routes.dart';
+import 'package:kittymail/widgets/navigation_bar_button.dart';
 
 class SideBar extends StatefulWidget {
   const SideBar({super.key});
@@ -25,7 +24,7 @@ class _SideBarState extends State<SideBar> {
       child: Column(
         spacing: 20,
         children: [
-          Button(widget: RecievedPage(), icon: Icons.inbox_outlined, active: activeId == 1, callback: () => {setState(() => activeId = 1)}, allowReactivation: true,),
+          NavigationBarButton(widget: RecievedPage(), icon: Icons.inbox_outlined, active: activeId == 1, callback: () => {setState(() => activeId = 1)}, allowReactivation: true,),
 
           Container(
             height: 62,
@@ -71,52 +70,9 @@ class _SideBarState extends State<SideBar> {
 
           Spacer(),
 
-          Button(widget: DraftPage(), icon: Icons.add_circle , active: activeId == 5, callback: () => {setState(() => activeId = 5)}),
+          NavigationBarButton(widget: DraftPage(), icon: Icons.add_circle , active: activeId == 5, callback: () => {setState(() => activeId = 5)}),
         ],
       ),
-    );
-  }
-}
-
-class Button extends StatelessWidget {
-  final Widget widget;
-  final IconData icon;
-  final bool active;
-  final VoidCallback callback;
-  final bool? allowReactivation;
-
-  const Button({super.key, required this.widget, required this.icon, required this.active, required this.callback, this.allowReactivation});
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: Ink(
-        height: 62,
-        width: 62,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: active ? Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.surface,
-        ),
-
-        child: InkWell(
-          onTap: () {
-            if(active && allowReactivation != true) return;
-            callback();
-
-            pageNavigatorKey.currentState?.pushReplacement(pageRoute(widget));
-          },
-          borderRadius: BorderRadius.circular(16),
-          highlightColor: Theme.of(context).colorScheme.secondary,
-          splashColor: Theme.of(context).colorScheme.secondary,
-
-          child: Icon(
-            icon,
-            color: active ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.tertiary,
-            size: 30,
-          )
-        )
-      )
     );
   }
 }
