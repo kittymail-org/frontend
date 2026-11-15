@@ -11,109 +11,107 @@ class DraftPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.all(24),
-        child: Column(
-          spacing: 16,
-          children: [
-            Row(
-              children: [
-                Hero(
-                  tag: 'title',
-                  child: Text(
-                    'Kittymail',
-                    style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
-                  )
-                ),
-
-                Spacer(),
-
-                Hero(
-                  tag: 'profile_picture', 
-                  child: ProfilePicture(size: 62)
+      body: Column(
+        spacing: 16,
+        children: [
+          Row(
+            children: [
+              Hero(
+                tag: 'title',
+                child: Text(
+                  'Kittymail',
+                  style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
                 )
-              ]
-            ),
+              ),
 
-            Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                  border: BoxBorder.all(
-                    width: 1,
-                    color: Theme.of(context).colorScheme.primary
-                  ),
-                  borderRadius: BorderRadius.circular(20)
+              Spacer(),
+
+              Hero(
+                tag: 'profile_picture', 
+                child: ProfilePicture(size: 62)
+              )
+            ]
+          ),
+
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                border: BoxBorder.all(
+                  width: 1,
+                  color: Theme.of(context).colorScheme.primary
                 ),
+                borderRadius: BorderRadius.circular(20)
+              ),
 
-                child: Column(
-                  children: [
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        return Container(
-                          width: constraints.maxWidth,
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(
-                                width: 1,
-                                color: Theme.of(context).colorScheme.primary
-                              )
-                            ),
-                            borderRadius: BorderRadius.circular(20)
+              child: Column(
+                children: [
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      return Container(
+                        width: constraints.maxWidth,
+                        decoration: BoxDecoration(
+                          border: Border(
+                            bottom: BorderSide(
+                              width: 1,
+                              color: Theme.of(context).colorScheme.primary
+                            )
                           ),
-                          clipBehavior: Clip.antiAlias,
-                          child: QuillSimpleToolbar(
-                            controller: controller,
-                            config: QuillSimpleToolbarConfig(
-                              color: Colors.transparent,
-                              multiRowsDisplay: false,
-                              toolbarSize: 58,
-                              buttonOptions: QuillSimpleToolbarButtonOptions(
-                                base: QuillToolbarBaseButtonOptions(
-                                  iconSize: 15,
-                                  iconButtonFactor: 1.2,
-                                  iconTheme: QuillIconTheme(
-                                  iconButtonUnselectedData: IconButtonData(
-                                    color: Theme.of(context).colorScheme.tertiary,
-                                  ),
+                          borderRadius: BorderRadius.circular(20)
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: QuillSimpleToolbar(
+                          controller: controller,
+                          config: QuillSimpleToolbarConfig(
+                            color: Colors.transparent,
+                            multiRowsDisplay: false,
+                            toolbarSize: 58,
+                            buttonOptions: QuillSimpleToolbarButtonOptions(
+                              base: QuillToolbarBaseButtonOptions(
+                                iconSize: 15,
+                                iconButtonFactor: 1.2,
+                                iconTheme: QuillIconTheme(
+                                iconButtonUnselectedData: IconButtonData(
+                                  color: Theme.of(context).colorScheme.tertiary,
                                 ),
-                                )
-                              )
-                            ),
-                          )
-                        );
-                      } 
-                    ),
-
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.all(10),
-                        child: Column(
-                          spacing: 10,
-                          children: [
-                            CustomTextField(title: 'Topic'),
-
-                            CustomTextField(title: 'DW'),
-
-                            CustomTextField(title: 'UDW'),
-
-                            Expanded(
-                              child: QuillEditor.basic(
-                                controller: controller,
-                                config: const QuillEditorConfig(
-                                  enableInteractiveSelection: true
-                                ),  
+                              ),
                               )
                             )
-                          ],
+                          ),
                         )
-                      ),
-                    )
-                  ],
-                ),
-              )
+                      );
+                    } 
+                  ),
+
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.all(10),
+                      child: Column(
+                        spacing: 10,
+                        children: [
+                          CustomTextField(title: 'Topic'),
+
+                          CustomTextField(title: 'DW'),
+
+                          CustomTextField(title: 'UDW'),
+
+                          Expanded(
+                            child: QuillEditor.basic(
+                              controller: controller,
+                              config: const QuillEditorConfig(
+                                expands: true,
+                                enableInteractiveSelection: true
+                              ),  
+                            )
+                          )
+                        ],
+                      )
+                    ),
+                  )
+                ],
+              ),
             )
-          ],
-        )
+          )
+        ],
       )
     );
   }
@@ -125,13 +123,16 @@ class CustomTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      decoration: InputDecoration(
-        enabledBorder: UnderlineInputBorder(
-          borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)
+    return SizedBox(
+      height: 45,
+      child: TextField(
+        decoration: InputDecoration(
+          enabledBorder: UnderlineInputBorder(
+            borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)
+          ),
+          labelText: '$title:'
         ),
-        labelText: '$title:'
-      ),
+      )
     );
   }
 }
