@@ -48,8 +48,7 @@ class _BottomBarState extends State<BottomBar> {
 
   @override
   Widget build(BuildContext context) {
-    return 
-    LayoutBuilder(
+    return LayoutBuilder(
       builder: (context, constraints) {
         return Container(
           height: 100,
