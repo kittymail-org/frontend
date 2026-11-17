@@ -17,6 +17,9 @@ dependencies:
     sdk: flutter
   google_fonts: ^9.0.0
   flutter_quill: ^11.6.0
+  enough_mail: ^3.0.0
+  http: ^1.6.0
+  intl: ^0.20.3
 
 dev_dependencies:
   flutter_test:

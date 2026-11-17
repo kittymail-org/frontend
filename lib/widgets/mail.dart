@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
-import 'package:kittymail/profile_picture.dart';
+import 'package:enough_mail/smtp.dart';
+import 'package:intl/intl.dart';
+
+import 'package:kittymail/widgets/profile_picture.dart';
 
 class Mail extends StatelessWidget {
-  Mail({super.key});
+  final MimeMessage message;
+
+  Mail({super.key, required this.message});
 
   final Map mailData = {
     'content': 'This is some example email content',
@@ -15,6 +20,11 @@ class Mail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String status = 'delivered';
+    status = message.isSeen ? 'seen' : status;
+
+    double screenWidth = MediaQuery.sizeOf(context).width;
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Container(
@@ -43,12 +53,12 @@ class Mail extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        mailData['sender'],
+                        message.sender.toString(),
                         style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                       ),
 
                       Text(
-                        mailData['sender_name'],
+                        message.fromEmail.toString(),
                         style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
                       )
                     ],
@@ -57,48 +67,18 @@ class Mail extends StatelessWidget {
                 
                 Spacer(),
 
-                Container(
-                  height: 31,
-                  width: 72,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primary,
-                    borderRadius: BorderRadius.circular(16)
-                  ),
-
-                  child: Center(
-                    child: Text(
-                      'Status',
-                      style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary)
-                    )
-                  )
-                ),
-
-                Container(
-                  height: 31,
-                  width: 102,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.secondary,
-                    borderRadius: BorderRadius.circular(16)
-                  ),
-
-                  child: Center(
-                    child: Text(
-                      'Date',
-                      style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.onSecondary)
-                    )
-                  )
-                )
+                StatusAndDate(phone: screenWidth < 600, status: status, date: message.decodeDate()!.toLocal(),)
               ],
             ),
 
             Text(
-              mailData['title'],
+              message.decodeSubject().toString(),
               style: Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
               textAlign: TextAlign.left
             ),
 
             Text(
-              'From: ${ mailData['sender'] } · To: Person2',
+              'From: ${ message.fromEmail.toString() }${ screenWidth < 1000 ? '\n' : ' · ' }To: ${ message.to.toString().replaceAll('[', '').replaceAll(']', '') }',
               style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow),
               textAlign: TextAlign.left
             ),
@@ -108,7 +88,7 @@ class Mail extends StatelessWidget {
             ),
 
             Text(
-              mailData['content'],
+              message.decodeContentMessage().toString(),
               style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.onSurface),
               textAlign: TextAlign.left
             ),
@@ -116,6 +96,7 @@ class Mail extends StatelessWidget {
             Spacer(),
 
             Row(
+              mainAxisAlignment: screenWidth < 600 ? MainAxisAlignment.spaceBetween : MainAxisAlignment.start,
               spacing: 12,
               children: [
                 Container(
@@ -136,7 +117,7 @@ class Mail extends StatelessWidget {
 
                 Container(
                   height: 37,
-                  width: 123,
+                  width: 100,
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.secondary,
                     borderRadius: BorderRadius.circular(19)
@@ -170,6 +151,73 @@ class Mail extends StatelessWidget {
           ],
         )
       )
+    );
+  }
+}
+
+class StatusAndDate extends StatelessWidget {
+  final bool phone;
+
+  final String status;
+  final DateTime date;
+
+  const StatusAndDate({super.key, required this.phone, required this.status, required this.date});
+
+  @override
+  Widget build(BuildContext context) {
+    final formattedDate = DateFormat('dd-MM-yyyy').format(date);
+
+    if (phone) {
+      return Container(
+        height: 31,
+        width: 90,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.secondary,
+          borderRadius: BorderRadius.circular(16)
+        ),
+
+        child: Center(
+          child: Text(
+            formattedDate,
+            style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.onSecondary)
+          )
+        )
+      );
+    } 
+    return Row(
+      children: [
+        Container(
+          height: 31,
+          width: 72,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primary,
+            borderRadius: BorderRadius.circular(16)
+          ),
+
+          child: Center(
+            child: Text(
+              status,
+              style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+            )
+          )
+        ),
+
+        Container(
+          height: 31,
+          width: 90,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.secondary,
+            borderRadius: BorderRadius.circular(16)
+          ),
+
+          child: Center(
+            child: Text(
+              formattedDate,
+              style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.onSecondary)
+            )
+          )
+        )
+      ]
     );
   }
 }
