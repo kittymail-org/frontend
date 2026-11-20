@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
 import 'package:kittymail/widgets/profile_picture.dart';
+import 'package:kittymail/widgets/send_button.dart';
 
 final QuillController bodyController = QuillController.basic();
 final TextEditingController subjectController = TextEditingController();
@@ -88,6 +89,7 @@ class DraftPage extends StatelessWidget {
                     child: Padding(
                       padding: EdgeInsets.all(10),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         spacing: 10,
                         children: [
                           CustomTextField(title: 'Topic', controller: subjectController),
@@ -102,11 +104,17 @@ class DraftPage extends StatelessWidget {
                                 enableInteractiveSelection: true
                               ),  
                             )
-                          )
+                          ),
+                          
+                          SendButton(
+                            subjectController: subjectController,
+                            recipientController: recipientController,
+                            bodyController: bodyController
+                          )  
                         ],
                       )
                     ),
-                  )
+                  ),
                 ],
               ),
             )

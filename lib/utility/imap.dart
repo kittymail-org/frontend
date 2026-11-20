@@ -16,7 +16,7 @@ class ImapService {
       await client.login(user, password);
       
       await client.selectInbox();
-      final fetchResult = await client.fetchRecentMessages(messageCount: 3, criteria: 'BODY.PEEK[]');
+      final fetchResult = await client.fetchRecentMessages(messageCount: 0, criteria: 'BODY.PEEK[]');
 
       await client.logout();
 
