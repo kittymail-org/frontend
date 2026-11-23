@@ -42,7 +42,7 @@ class MailPage extends StatelessWidget {
           body: Row(
             spacing: 16,
             children: [
-              LeftSection(activeMessage: activeMessage.uid!, messages: messages,),
+              LeftSection(activeMessage: activeMessage.uid, messages: messages,),
 
               Expanded(
                 child: Navigator(
@@ -86,7 +86,7 @@ class TopSection extends StatelessWidget {
 }
 
 class LeftSection extends StatelessWidget {
-  final int activeMessage;
+  final int? activeMessage;
   final List<MimeMessage>? messages;
 
   const LeftSection({super.key, required this.activeMessage, this.messages});
@@ -129,7 +129,7 @@ class LeftSection extends StatelessWidget {
           Expanded(
             child: Hero(
               tag: 'mail_list', 
-              child: MailList(activeMessage: activeMessage, changePages: false, messages: messages)
+              child: MailList(activeMessage: activeMessage!, changePages: false, messages: messages)
             )
           )
         ],

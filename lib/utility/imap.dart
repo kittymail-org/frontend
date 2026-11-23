@@ -15,12 +15,20 @@ class ImapService {
       await client.connectToServer(host, port, isSecure: false);
       await client.login(user, password);
       
-      await client.selectInbox();
-      final fetchResult = await client.fetchRecentMessages(messageCount: 3, criteria: 'BODY.PEEK[]');
+      final mailbox = await client.selectInbox();
+      // final exists = mailbox.messagesExists;
+      final exists = 3;
+      if (exists == 0) return [];
 
-      await client.logout();
+      final from = exists > 50 ? exists - 50 + 1 : 1;
+      final sequence = MessageSequence.fromRange(from, exists);
 
-      return fetchResult.messages;
+      final result = await client.fetchMessages(
+        sequence,
+        '(UID FLAGS BODY.PEEK[])',
+      );
+
+      return result.messages.reversed.toList();
     } on ImapException catch (e) {
       print('IMAP failed with $e');
       rethrow;

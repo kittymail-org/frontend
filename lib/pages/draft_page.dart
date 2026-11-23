@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
 import 'package:kittymail/widgets/profile_picture.dart';
+import 'package:kittymail/widgets/send_button.dart';
 
-final QuillController controller = QuillController.basic();
+final QuillController bodyController = QuillController.basic();
+final TextEditingController subjectController = TextEditingController();
+final TextEditingController recipientController = TextEditingController();
 
 class DraftPage extends StatelessWidget {
   const DraftPage({super.key});
@@ -60,7 +63,7 @@ class DraftPage extends StatelessWidget {
                         ),
                         clipBehavior: Clip.antiAlias,
                         child: QuillSimpleToolbar(
-                          controller: controller,
+                          controller: bodyController,
                           config: QuillSimpleToolbarConfig(
                             color: Colors.transparent,
                             multiRowsDisplay: false,
@@ -86,27 +89,32 @@ class DraftPage extends StatelessWidget {
                     child: Padding(
                       padding: EdgeInsets.all(10),
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         spacing: 10,
                         children: [
-                          CustomTextField(title: 'Topic'),
+                          CustomTextField(title: 'Topic', controller: subjectController),
 
-                          CustomTextField(title: 'DW'),
-
-                          CustomTextField(title: 'UDW'),
+                          CustomTextField(title: 'To', controller: recipientController),
 
                           Expanded(
                             child: QuillEditor.basic(
-                              controller: controller,
+                              controller: bodyController,
                               config: const QuillEditorConfig(
                                 expands: true,
                                 enableInteractiveSelection: true
                               ),  
                             )
-                          )
+                          ),
+                          
+                          SendButton(
+                            subjectController: subjectController,
+                            recipientController: recipientController,
+                            bodyController: bodyController
+                          )  
                         ],
                       )
                     ),
-                  )
+                  ),
                 ],
               ),
             )
@@ -119,13 +127,15 @@ class DraftPage extends StatelessWidget {
 
 class CustomTextField extends StatelessWidget {
   final String title;
-  const CustomTextField({super.key, required this.title});
+  final TextEditingController controller;
+  const CustomTextField({super.key, required this.title, required this.controller});
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 45,
       child: TextField(
+        controller: controller,
         decoration: InputDecoration(
           enabledBorder: UnderlineInputBorder(
             borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1)

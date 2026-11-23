@@ -98,7 +98,7 @@ class MailPreview extends StatelessWidget {
 }
 
 class MailList extends StatefulWidget {
-  final int? activeMessage;
+  final int activeMessage;
   final bool changePages;
   final List<MimeMessage>? messages;
   const MailList({super.key, required this.activeMessage, required this.changePages, this.messages});
@@ -135,7 +135,7 @@ class _MailListState extends State<MailList> {
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, index) {
         final message = messages[index];
-
+        
         return MailPreview(
           activeMessage: activeMessage ?? widget.activeMessage,
           message: message,
