@@ -21,6 +21,13 @@ final ThemeData lightTheme = ThemeData(
   textTheme: TextTheme(
     headlineLarge: GoogleFonts.imperialScript(
       textStyle: const TextStyle(
+        fontSize: 128,
+        fontWeight: FontWeight(400),
+        decoration: TextDecoration.none,
+      ),  
+    ),
+    headlineMedium: GoogleFonts.imperialScript(
+      textStyle: const TextStyle(
         fontSize: 64,
         fontWeight: FontWeight(400),
         decoration: TextDecoration.none,

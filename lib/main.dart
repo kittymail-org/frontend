@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_quill/flutter_quill.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'package:kittymail/pages/recieved_page.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_quill/flutter_quill.dart';
+
+import 'package:kittymail/pages/mailbox_page.dart';
+import 'package:kittymail/pages/login_page.dart';
 
 import 'package:kittymail/utility/navigator_keys.dart';
-import 'package:kittymail/utility/routes.dart';
 import 'package:kittymail/utility/themes.dart';
-import 'package:kittymail/widgets/bottom_bar.dart';
+import 'package:kittymail/utility/imap.dart';
+import 'package:kittymail/utility/smtp.dart';
 
-import 'package:kittymail/widgets/side_bar.dart';
+
 
 void main() {
   runApp(const MainApp());
@@ -18,8 +21,16 @@ void main() {
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
+  
+
+  Future<SharedPreferences> getLoginData() async {
+    return await SharedPreferences.getInstance();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final Future<SharedPreferences> loginDataFuture = getLoginData();
+
     return MaterialApp(
       localizationsDelegates: const [
         FlutterQuillLocalizations.delegate,
@@ -32,62 +43,43 @@ class MainApp extends StatelessWidget {
       ],
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
+      navigatorKey: appNavigatorKey,
       home: Scaffold(
         resizeToAvoidBottomInset: false,
         backgroundColor: lightTheme.colorScheme.surface,
-        body: LayoutBuilder(
-          builder: (context, constraints) {
-            if (constraints.maxWidth < 600) {
-              return Padding(
-                padding: EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Navigator(
-                        observers: [
-                          HeroController(),
-                        ],
-                        key: pageNavigatorKey,
-                        onGenerateRoute: (settings) => pageRoute(RecievedPage()),
-                      ),
-                    ),
-
-                    if (MediaQuery.of(context).viewInsets.bottom == 0)
-                      SizedBox(
-                        height: 24,
-                      ),
-
-                    if (MediaQuery.of(context).viewInsets.bottom == 0)
-                      BottomBar()
-                  ],
-                )
+        body: FutureBuilder<SharedPreferences>(
+          future: loginDataFuture,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(
+                child: CircularProgressIndicator(),
               );
             }
 
-            return Row(
-              children: [
-                SideBar(),
+            if (snapshot.hasError) {
+              return Center(
+                child: Text('Error: ${snapshot.error}'),
+              );
+            }
 
-                SizedBox(
-                  height: 24,
-                ),
+            final loginData = snapshot.data;
 
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Navigator(
-                      observers: [
-                        HeroController(),
-                      ],
-                      key: pageNavigatorKey,
-                      onGenerateRoute: (settings) => pageRoute(RecievedPage()),
-                    ),
-                  ),
-                )
-              ],  
-            );
-          },
-        ),
+            if (loginData!.getString('username') == null || loginData.getString('password') == null ) {
+              return LoginPage();
+            }
+
+            String username = loginData.getString('username')!;
+            String password = loginData.getString('password')!;
+
+            smtpService.user = username;
+            imapService.user = username;
+
+            smtpService.password = password;
+            imapService.password = password;
+
+            return MailboxPage();
+          }
+        )
       ),
     );
   }
