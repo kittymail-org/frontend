@@ -168,7 +168,7 @@ class CustomTextField extends StatelessWidget {
           borderSide: BorderSide(color: Theme.of(context).colorScheme.primary, width: 1),
           borderRadius: BorderRadius.circular(20)
         ),
-        labelText: '$label:'
+        labelText: label
       ),
     );
   }
