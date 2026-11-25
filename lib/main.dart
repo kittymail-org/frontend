@@ -19,14 +19,8 @@ void main() {
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
-  Future<SharedPreferences> getLoginData() async {
-    return SharedPreferences.getInstance();
-  }
-
   @override
   Widget build(BuildContext context) {
-    final loginDataFuture = getLoginData();
-
     return MaterialApp(
       localizationsDelegates: const [
         FlutterQuillLocalizations.delegate,
@@ -37,49 +31,66 @@ class MainApp extends StatelessWidget {
       supportedLocales: const [Locale('en')],
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
-      navigatorKey: appNavigatorKey,
       home: Shortcuts(
         shortcuts: {
-          LogicalKeySet(LogicalKeyboardKey.meta, LogicalKeyboardKey.keyH):
-              const GoHome(),
-          LogicalKeySet(LogicalKeyboardKey.meta, LogicalKeyboardKey.keyD):
-              const CreateDraft(),
+          LogicalKeySet(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyH):
+            const GoHome(),
+          LogicalKeySet(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyD):
+            const CreateDraft(),
         },
         child: Actions(
           actions: {GoHome: GoHomeAction(), CreateDraft: CreateDraftAction()},
-          child: Scaffold(
-            resizeToAvoidBottomInset: false,
-            backgroundColor: lightTheme.colorScheme.surface,
-            body: FutureBuilder<SharedPreferences>(
-              future: loginDataFuture,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-
-                if (snapshot.hasError) {
-                  return Center(child: Text('Error: ${snapshot.error}'));
-                }
-
-                final loginData = snapshot.data!;
-                final username = loginData.getString('username');
-                final password = loginData.getString('password');
-
-                if (username == null || password == null) {
-                  return LoginPage();
-                }
-
-                smtpService.user = username;
-                imapService.user = username;
-                smtpService.password = password;
-                imapService.password = password;
-
-                return MailboxPage();
-              },
+          child: Navigator(
+            key: appNavigatorKey,
+            onGenerateRoute: (settings) => MaterialPageRoute(
+              builder: (context) {
+                return DefaultPage();
+              }, 
             ),
-          ),
+          ) 
         ),
       ),
+    );
+  }
+}
+
+class DefaultPage extends StatelessWidget {
+  const DefaultPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final loginDataFuture = SharedPreferences.getInstance();
+    
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      backgroundColor: lightTheme.colorScheme.surface,
+      body: FutureBuilder<SharedPreferences>(
+        future: loginDataFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          if (snapshot.hasError) {
+            return Center(child: Text('Error: ${snapshot.error}'));
+          }
+
+          final loginData = snapshot.data!;
+          final username = loginData.getString('username');
+          final password = loginData.getString('password');
+
+          if (username == null || password == null) {
+            return LoginPage();
+          }
+
+          smtpService.user = username;
+          imapService.user = username;
+          smtpService.password = password;
+          imapService.password = password;
+
+          return MailboxPage();
+        },
+      )
     );
   }
 }

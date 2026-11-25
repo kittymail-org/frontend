@@ -15,7 +15,7 @@ class GoHomeAction extends Action<GoHome> {
     sideBarKey.currentState?.select(1);
     pageNavigatorKey.currentState?.pushAndRemoveUntil(
       pageRoute(const RecievedPage("INBOX")),
-      (route) => false,
+        (route) => false,
     );
   }
 }
@@ -30,7 +30,7 @@ class CreateDraftAction extends Action<CreateDraft> {
     sideBarKey.currentState?.select(5);
     pageNavigatorKey.currentState?.pushAndRemoveUntil(
       pageRoute(const DraftPage()),
-      (route) => false,
+        (route) => false,
       );
   }
 }
