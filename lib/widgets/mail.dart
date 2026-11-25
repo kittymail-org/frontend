@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
+
+import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:flutter_quill/flutter_quill.dart';
 import 'package:enough_mail/smtp.dart';
 import 'package:intl/intl.dart';
 
 import 'package:kittymail/widgets/profile_picture.dart';
+
 
 class Mail extends StatelessWidget {
   final MimeMessage message;
@@ -24,6 +28,8 @@ class Mail extends StatelessWidget {
     status = message.isSeen ? 'seen' : status;
 
     double screenWidth = MediaQuery.sizeOf(context).width;
+
+    final html = message.decodeTextHtmlPart();
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -87,10 +93,9 @@ class Mail extends StatelessWidget {
               color: Theme.of(context).colorScheme.primary
             ),
 
-            Text(
-              message.decodeContentMessage().toString(),
-              style: Theme.of(context).textTheme.bodyLarge!.copyWith(color: Theme.of(context).colorScheme.onSurface),
-              textAlign: TextAlign.left
+            HtmlWidget(
+              html ?? '',
+              textStyle: Theme.of(context).textTheme.bodyMedium,
             ),
 
             Spacer(),
