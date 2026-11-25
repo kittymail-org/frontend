@@ -14,12 +14,6 @@ class DateTimeField extends StatefulWidget {
 class _DateTimeFieldState extends State<DateTimeField> {
   DateTime? value;
 
-  @override
-  void dispose() {
-    widget.controller.dispose();
-    super.dispose();
-  }
-
   Future<void> _pick() async {
     final now = DateTime.now();
 
