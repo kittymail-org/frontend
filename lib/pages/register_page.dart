@@ -20,6 +20,7 @@ class RegisterPage extends StatefulWidget {
 
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  final TextEditingController repeatPasswordController = TextEditingController();
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();
@@ -74,6 +75,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   children: [
                     CustomTextField(label: 'Username', controller: widget.usernameController),
                     CustomTextField(label: 'Password', controller: widget.passwordController, hide: true),
+                    CustomTextField(label: 'Repeat password', controller: widget.repeatPasswordController, hide: true),
 
                     Text(
                       errorMessage,
@@ -142,8 +144,9 @@ class _RegisterPageState extends State<RegisterPage> {
                           onTap: () async {
                             String username = widget.usernameController.text.trim();
                             String password = widget.passwordController.text.trim();
+                            String repeatPassword = widget.repeatPasswordController.text.trim();
 
-                            if(username.isEmpty || password.isEmpty) return;
+                            if(username.isEmpty || password.isEmpty || repeatPassword != password) return;
 
                             final response = await http.post(
                               Uri.parse('http://23.88.106.174:8080/register'),
