@@ -4,6 +4,7 @@ import 'package:kittymail/pages/recieved_page.dart';
 import 'package:kittymail/pages/draft_page.dart';
 
 import 'package:kittymail/widgets/navigation_bar_button.dart';
+import 'package:kittymail/widgets/shortcuts_dialog.dart';
 
 final sideBarKey = GlobalKey<SideBarState>();
 
@@ -74,6 +75,7 @@ class SideBarState extends State<SideBar> {
 
           Spacer(),
 
+          ShowDialogShortcuts(),
           NavigationBarButton(widget: DraftPage(), icon: Icons.add_circle , active: activeId == 5, callback: () => {setState(() => activeId = 5)}),
         ],
       ),
