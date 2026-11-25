@@ -10,25 +10,25 @@ class BottomBar extends StatefulWidget {
 
   static const buttons = [
     {
-      "widget": RecievedPage(),
+      "widget": RecievedPage("INBOX"),
       "icon": Icons.inbox_outlined,
       "reactivation": true
     },
 
     {
-      "widget": RecievedPage(),
+      "widget": RecievedPage("Sent"),
       "icon": Icons.near_me_outlined,
       "reactivation": true
     },
 
     {
-      "widget": RecievedPage(),
+      "widget": RecievedPage("Drafts"),
       "icon": Icons.description_outlined,
       "reactivation": true
     },
 
     {
-      "widget": RecievedPage(),
+      "widget": RecievedPage("Archive"),
       "icon": Icons.error_outlined,
       "reactivation": true
     },

@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 
 import 'package:kittymail/widgets/mail.dart';
 
-Route mailRoute(MimeMessage message) {
+Route mailRoute(MimeMessage message, String mailboxName) {
   return PageRouteBuilder(
-    pageBuilder: (context, animation, secondaryAnimation) => Mail(message: message),
+    pageBuilder: (context, animation, secondaryAnimation) => Mail(message: message, mailboxName: mailboxName),
     transitionDuration: const Duration(milliseconds: 500),
     reverseTransitionDuration: const Duration(milliseconds: 500),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
