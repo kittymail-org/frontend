@@ -153,8 +153,7 @@ class _MailListState extends State<MailList> {
 
   Future<void> loadUnreadMessages() async {
     try {
-      final imap = ImapService('testusername', 'testpassword');
-      final unseenMessages = await imap.getUnseenMessages();
+      final unseenMessages = await imapService.getUnseenMessages();
 
       setState(() {
         messagesFuture = Future.value(unseenMessages);
@@ -178,8 +177,7 @@ class _MailListState extends State<MailList> {
           callback: () async {
             setState(() => activeMessage = message.uid);
             try {
-              final imap = ImapService('testusername', 'testpassword');
-              await imap.markMessageSeen(message.sequenceId!);
+              await imapService.markMessageSeen(message.sequenceId!);
             } catch (e) {
               debugPrint('Failed to mark message as seen: $e');
             }
