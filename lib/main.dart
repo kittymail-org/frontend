@@ -41,10 +41,15 @@ class MainApp extends StatelessWidget {
             LogicalKeyboardKey.meta,
             LogicalKeyboardKey.keyH,
           ): const GoHome(),
+          LogicalKeySet(
+            LogicalKeyboardKey.meta,
+            LogicalKeyboardKey.keyD,
+          ): const CreateDraft(),
         },
         child: Actions(
           actions: {
             GoHome: GoHomeAction(),
+            CreateDraft: CreateDraftAction(),
           },
           child: Scaffold(
             resizeToAvoidBottomInset: false,

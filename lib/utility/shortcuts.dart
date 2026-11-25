@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kittymail/pages/draft_page.dart';
 import 'package:kittymail/pages/recieved_page.dart';
 import 'package:kittymail/utility/navigator_keys.dart';
 import 'package:kittymail/utility/routes.dart';
@@ -16,5 +17,20 @@ class GoHomeAction extends Action<GoHome> {
       pageRoute(const RecievedPage()),
       (route) => false,
     );
+  }
+}
+
+class CreateDraft extends Intent {
+  const CreateDraft();
+}
+
+class CreateDraftAction extends Action<CreateDraft> {
+  @override
+  void invoke(CreateDraft intent){
+    sideBarKey.currentState?.select(5);
+    pageNavigatorKey.currentState?.pushAndRemoveUntil(
+      pageRoute(const DraftPage()),
+      (route) => false,
+      );
   }
 }
