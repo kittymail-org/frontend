@@ -9,6 +9,8 @@ final TextEditingController subjectController = TextEditingController();
 final TextEditingController recipientController = TextEditingController();
 
 class DraftPage extends StatelessWidget {
+  
+
   const DraftPage({super.key});
 
   @override

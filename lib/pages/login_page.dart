@@ -1,3 +1,4 @@
+import 'package:enough_mail/imap.dart';
 import 'package:flutter/material.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,12 +10,21 @@ import 'package:kittymail/utility/navigator_keys.dart';
 import 'package:kittymail/utility/smtp.dart';
 
 
-class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+class LoginPage extends StatefulWidget {
+  LoginPage({super.key});
 
-  static TextEditingController usernameController = TextEditingController();
-  static TextEditingController passwordController = TextEditingController();
+  final TextEditingController usernameController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  String errorMessage = '';
+
+  bool rememberLoginData = false;
+  
   Future<void> saveLoginData(String username, String password) async {
     final prefs = await SharedPreferences.getInstance();
     prefs.setString('username', username);
@@ -23,8 +33,6 @@ class LoginPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ValueNotifier<bool> rememberLoginData = ValueNotifier<bool>(false);
-
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -58,35 +66,37 @@ class LoginPage extends StatelessWidget {
                 spacing: 17,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomTextField(label: 'Username', controller: usernameController),
-                  CustomTextField(label: 'Password', controller: passwordController),
+                  CustomTextField(label: 'Username', controller: widget.usernameController),
+                  CustomTextField(label: 'Password', controller: widget.passwordController, hide: true),
 
-                  ValueListenableBuilder<bool>(
-                    valueListenable: rememberLoginData,
-                    builder: (context, value, child) {
-                      return Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Checkbox(
-                            hoverColor: Colors.transparent,
-                            overlayColor: WidgetStateProperty.all(Colors.transparent),
+                  Text(
+                    errorMessage,
+                    style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.error),
+                  ),
 
-                            side: BorderSide(
-                              color: Theme.of(context).colorScheme.primary,
-                              width: 1,
-                            ),
-                            value: rememberLoginData.value,
-                            onChanged: (value) {
-                              rememberLoginData.value = value ?? false;
-                            },
-                          ),
-                          Text(
-                            "Remember me",
-                            style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
-                          ),
-                        ],
-                      );
-                    },
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Checkbox(
+                        hoverColor: Colors.transparent,
+                        overlayColor: WidgetStateProperty.all(Colors.transparent),
+
+                        side: BorderSide(
+                          color: Theme.of(context).colorScheme.primary,
+                          width: 1,
+                        ),
+                        value: rememberLoginData,
+                        onChanged: (value) {
+                          setState(() {
+                            rememberLoginData = !rememberLoginData;
+                          });
+                        },
+                      ),
+                      Text(
+                        "Remember me",
+                        style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
+                      ),
+                    ],
                   ),
 
                   SizedBox(
@@ -104,19 +114,31 @@ class LoginPage extends StatelessWidget {
                       ),
 
                       child: InkWell(
-                        onTap: () {
-                          String username = usernameController.text.trim();
-                          String password = passwordController.text.trim();
+                        onTap: () async {
+                          String username = widget.usernameController.text.trim();
+                          String password = widget.passwordController.text.trim();
 
                           if(username.isEmpty || password.isEmpty) return;
 
-                          if(rememberLoginData.value == true) saveLoginData(username, password);
-                        
+                          try {
+                            ImapClient imap = ImapClient();
+                            await imap.connectToServer(ImapService.host, ImapService.port, isSecure: false);
+                            await imap.login(username, password);
+                          }
+                          catch (e) {
+                            setState(() {
+                              errorMessage = 'Invalid login data.';
+                            });
+                            return;
+                          }
+
                           smtpService.user = username;
                           imapService.user = username;
 
                           smtpService.password = password;
-                          imapService.password = password;
+                          imapService.password = password;                          
+                        
+                          if(rememberLoginData == true) saveLoginData(username, password);
 
                           appNavigatorKey.currentState!.push(
                             MaterialPageRoute(
@@ -152,12 +174,15 @@ class LoginPage extends StatelessWidget {
 class CustomTextField extends StatelessWidget {
   final String label;
   final TextEditingController controller;
-  const CustomTextField({super.key, required this.label, required this.controller});
+  final bool? hide;
+  const CustomTextField({super.key, required this.label, required this.controller, this.hide});
 
   @override
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+
+      obscureText: hide ?? false,
 
       decoration: InputDecoration(
         border: OutlineInputBorder(

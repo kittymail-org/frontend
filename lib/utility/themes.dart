@@ -15,7 +15,9 @@ final ThemeData lightTheme = ThemeData(
     surface: Color.fromARGB(255, 252, 252, 252),
     onSurface: Color.fromARGB(255, 51, 50, 51),
 
-    shadow: Color.fromARGB(255, 100, 93, 102)
+    shadow: Color.fromARGB(255, 100, 93, 102),
+
+    error: Color.fromARGB(255, 255, 0, 0)
   ),
 
   textTheme: TextTheme(
