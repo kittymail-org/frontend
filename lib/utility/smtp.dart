@@ -38,8 +38,12 @@ class SmtpService {
       )
         ..from = [MailAddress('Goat', 'testusername@example.com')]
         ..to = [MailAddress('Bum', recipient)]
-        ..subject = subject
-        ..addHeader('X-Kittymail-Scheduled-At', dateTime);
+        ..subject = subject;
+
+      if(dateTime.isNotEmpty) {
+        builder.addHeader('X-Kittymail-Scheduled-At', dateTime);
+      }
+
       final mimeMessage = builder.buildMimeMessage();
       final sendResponse = await client.sendMessage(mimeMessage);
       print('message sent: ${sendResponse.isOkStatus}');

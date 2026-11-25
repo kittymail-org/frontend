@@ -107,21 +107,33 @@ class DraftPage extends StatelessWidget {
                           ),
 
                           Expanded(
-                            child: QuillEditor.basic(
-                              controller: bodyController,
-                              config: const QuillEditorConfig(
-                                expands: true,
-                                enableInteractiveSelection: true
-                              ),  
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Expanded(
+                                  child: ScrollConfiguration(
+                                    behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                                    child: QuillEditor.basic(
+                                      controller: bodyController,
+                                      config: const QuillEditorConfig(
+                                        expands: true,
+                                        enableInteractiveSelection: true,
+                                        scrollable: true
+                                      ),  
+                                    )
+                                  )
+                                ),
+                                
+                                SendButton(
+                                  subjectController: subjectController,
+                                  recipientController: recipientController,
+                                  bodyController: bodyController,
+                                  dateTimeController: dateTimeController
+                                )  
+                              ]
                             )
-                          ),
-                          
-                          SendButton(
-                            subjectController: subjectController,
-                            recipientController: recipientController,
-                            bodyController: bodyController,
-                            dateTimeController: dateTimeController
-                          )  
+                          )
+
                         ],
                       )
                     ),

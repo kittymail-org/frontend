@@ -51,7 +51,7 @@ class SendButton extends StatelessWidget {
             String dateTime = dateTimeController.text.trim();
 
 
-            smtpService.sendMessage(subject, recipient, body, htmlBody);
+            smtpService.sendMessage(subject, recipient, body, htmlBody, dateTime);
           },
 
           splashColor: Theme.of(context).colorScheme.secondary,
