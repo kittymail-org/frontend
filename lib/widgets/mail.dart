@@ -30,6 +30,7 @@ class Mail extends StatelessWidget {
     double screenWidth = MediaQuery.sizeOf(context).width;
 
     final html = message.decodeTextHtmlPart();
+    final String senderUsername = message.fromEmail.toString().replaceAll('<', '').replaceAll('>', '').replaceAll(RegExp(r'@.*'), '');
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -59,7 +60,7 @@ class Mail extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        message.sender.toString(),
+                        senderUsername,
                         style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Theme.of(context).colorScheme.tertiary),
                       ),
 

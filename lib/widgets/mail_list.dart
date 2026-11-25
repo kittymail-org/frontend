@@ -34,6 +34,8 @@ class MailPreview extends StatelessWidget {
     final DateTime date = message.decodeDate()!.toLocal();
     final String formattedDate = DateFormat('dd-MM-yyyy').format(date);
 
+    final String senderUsername = message.fromEmail.toString().replaceAll('<', '').replaceAll('>', '').replaceAll(RegExp(r'@.*'), '');
+
     return LayoutBuilder(
       builder: (context, constraints) {
         return Material(
@@ -74,7 +76,7 @@ class MailPreview extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            message.sender.toString(),
+                            senderUsername,
                             style: Theme.of(
                               context,
                             ).textTheme.labelLarge!.copyWith(
