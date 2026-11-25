@@ -35,10 +35,7 @@ class RecievedPage extends StatelessWidget {
           ),
 
           Expanded(
-            child: Hero(
-              tag: 'mail_list', 
-              child: MailList(activeMessage: -1, changePages: true, mailboxName: this.mailboxName)
-            )
+            child: MailList(activeMessage: -1, changePages: true, mailboxName: this.mailboxName)
           )
         ]
       ),

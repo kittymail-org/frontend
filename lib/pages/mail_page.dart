@@ -110,10 +110,7 @@ class LeftSection extends StatelessWidget {
           ),
 
           Expanded(
-            child: Hero(
-              tag: 'mail_list', 
-              child: MailList(activeMessage: activeMessage!, changePages: false, mailboxName: "INBOX", messages: messages)
-            )
+            child: MailList(activeMessage: activeMessage!, changePages: false, mailboxName: "INBOX", messages: messages)
           )
         ],
       ),
