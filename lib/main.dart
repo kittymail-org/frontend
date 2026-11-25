@@ -11,6 +11,9 @@ import 'package:kittymail/widgets/bottom_bar.dart';
 
 import 'package:kittymail/widgets/side_bar.dart';
 
+import 'package:flutter/services.dart';
+import 'package:kittymail/utility/shortcuts.dart';
+
 void main() {
   runApp(const MainApp());
 }
@@ -32,41 +35,49 @@ class MainApp extends StatelessWidget {
       ],
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
-      home: Scaffold(
-        resizeToAvoidBottomInset: false,
-        backgroundColor: lightTheme.colorScheme.surface,
-        body: LayoutBuilder(
-          builder: (context, constraints) {
-            if (constraints.maxWidth < 600) {
-              return Padding(
-                padding: EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: Navigator(
-                        observers: [
-                          HeroController(),
-                        ],
-                        key: pageNavigatorKey,
-                        onGenerateRoute: (settings) => pageRoute(RecievedPage()),
-                      ),
+      home: Shortcuts(
+        shortcuts: {
+          LogicalKeySet(
+            LogicalKeyboardKey.meta,
+            LogicalKeyboardKey.keyH,
+          ): const GoHome(),
+        },
+        child: Actions(
+          actions: {
+            GoHome: GoHomeAction(),
+          },
+          child: Scaffold(
+            resizeToAvoidBottomInset: false,
+            backgroundColor: lightTheme.colorScheme.surface,
+            body: LayoutBuilder(
+              builder: (context, constraints) {
+                if (constraints.maxWidth < 600) {
+                  return Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Navigator(
+                            observers: [
+                              HeroController(),
+                            ],
+                            key: pageNavigatorKey,
+                            onGenerateRoute: (settings) =>
+                                pageRoute(RecievedPage()),
+                          ),
+                        ),
+                        if (MediaQuery.of(context).viewInsets.bottom == 0)
+                          SizedBox(height: 24),
+                        if (MediaQuery.of(context).viewInsets.bottom == 0)
+                          BottomBar(),
+                      ],
                     ),
-
-                    if (MediaQuery.of(context).viewInsets.bottom == 0)
-                      SizedBox(
-                        height: 24,
-                      ),
-
-                    if (MediaQuery.of(context).viewInsets.bottom == 0)
-                      BottomBar()
-                  ],
-                )
-              );
-            }
+                  );
+                }
 
             return Row(
               children: [
-                SideBar(),
+                SideBar(key: sideBarKey),
 
                 SizedBox(
                   height: 24,
@@ -89,6 +100,7 @@ class MainApp extends StatelessWidget {
           },
         ),
       ),
-    );
+    )
+  ));
   }
 }

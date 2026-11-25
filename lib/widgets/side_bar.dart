@@ -5,15 +5,19 @@ import 'package:kittymail/pages/draft_page.dart';
 
 import 'package:kittymail/widgets/navigation_bar_button.dart';
 
+final sideBarKey = GlobalKey<SideBarState>();
+
 class SideBar extends StatefulWidget {
   const SideBar({super.key});
 
   @override
-  State<SideBar> createState() => _SideBarState();
+  State createState() => SideBarState();
 }
 
-class _SideBarState extends State<SideBar> {
+class SideBarState extends State<SideBar> {
   int activeId = 1;
+
+  void select(int id) => setState(() => activeId = id);
 
   @override
   Widget build(BuildContext context) {
