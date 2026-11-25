@@ -3,18 +3,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:vsc_quill_delta_to_html/vsc_quill_delta_to_html.dart';
 
+import 'package:kittymail/utility/routes.dart';
 import 'package:kittymail/utility/smtp.dart';
+import 'package:kittymail/utility/navigator_keys.dart';
+import 'package:kittymail/pages/recieved_page.dart';
 
 class SendButton extends StatelessWidget {
-  final TextEditingController subjectController;
   final TextEditingController recipientController;
+  final TextEditingController dateTimeController;
+  final TextEditingController subjectController;
   final QuillController bodyController;
   
   const SendButton({
     super.key,
 
-    required this.subjectController,
     required this.recipientController,
+    required this.dateTimeController,
+    required this.subjectController,
     required this.bodyController
   });
 
@@ -41,15 +46,17 @@ class SendButton extends StatelessWidget {
           color: Theme.of(context).colorScheme.primary
         ),
         child: InkWell(
-          onTap: () {
-            SmtpService smtp = SmtpService('testusername', 'testpassword');
-            
+          onTap: () {        
             String subject = subjectController.text.trim();
             String recipient = recipientController.text.trim();
             String body = bodyController.document.toPlainText().trim();
             String htmlBody = getHtml(bodyController);
+            String dateTime = dateTimeController.text.trim();
 
-            smtp.sendMessage(subject, recipient, body, htmlBody);
+
+            smtpService.sendMessage(subject, recipient, body, htmlBody, dateTime);
+
+            pageNavigatorKey.currentState?.pushReplacement(pageRoute(RecievedPage("INBOX")));
           },
 
           splashColor: Theme.of(context).colorScheme.secondary,

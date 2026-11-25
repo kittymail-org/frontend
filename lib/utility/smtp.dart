@@ -1,19 +1,20 @@
 import 'package:enough_mail/smtp.dart';
 
 class SmtpService {
-  final String user;
-  final String password;
-
-  const SmtpService(this.user, this.password);
+  SmtpService();
 
   static const host = '23.88.106.174';
   static const port = 1025;
   
+  late String user;
+  late String password;
+
   Future<void> sendMessage(
     String subject,
     String recipient,
     String body,
-    String htmlBody
+    String htmlBody,
+    String dateTime
   ) async {
     print('$subject, $recipient, $body, $htmlBody');
 
@@ -35,9 +36,14 @@ class SmtpService {
         plainText: body,
         htmlText: htmlBody,
       )
-        ..from = [MailAddress('Goat', 'testusername@example.com')]
-        ..to = [MailAddress('Bum', recipient)]
+        ..from = [MailAddress(null, '$user@example.com')]
+        ..to = [MailAddress(null, recipient)]
         ..subject = subject;
+
+      if(dateTime.isNotEmpty) {
+        builder.addHeader('X-Kittymail-Scheduled-At', dateTime);
+      }
+
       final mimeMessage = builder.buildMimeMessage();
       final sendResponse = await client.sendMessage(mimeMessage);
       print('message sent: ${sendResponse.isOkStatus}');
@@ -46,3 +52,5 @@ class SmtpService {
     }
   }
 }
+
+SmtpService smtpService = SmtpService();

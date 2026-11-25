@@ -1,18 +1,16 @@
 import 'package:enough_mail/imap.dart';
 
 class ImapService {
-  final String user;
-  final String password;
-
-  static const host = '23.88.106.174';
-  static const port = 1143;
-
-  late final ImapClient _client;
-
-  ImapService(this.user, this.password) {
+  ImapService() {
     _client = ImapClient(isLogEnabled: false);
   }
 
+  static const host = '23.88.106.174';
+  static const port = 1143;
+  
+  late String user;
+  late String password;
+  late final ImapClient _client;
   late final _connection = _connect();
 
   Future<void> _connect() async {
@@ -21,7 +19,7 @@ class ImapService {
 
     var mailboxes = await _client.listMailboxes();
 
-    final requiredMailboxes = ['INBOX', 'Sent', 'Drafts', 'Archive'];
+    final requiredMailboxes = ['INBOX', 'Sent', 'Archive'];
 
     for (final entry in requiredMailboxes) {
       final exists = mailboxes.any((box) {
@@ -53,11 +51,12 @@ class ImapService {
 
   Future<void> _ensureConnected() => _connection;
 
-  Future<List<MimeMessage>> getMessages() async {
+  Future<List<MimeMessage>> getMessages(String mailboxName) async {
     await _ensureConnected();
     try {
-      final mailbox = await _client.selectInbox();
+      final mailbox = await _client.selectMailboxByPath(mailboxName);
       final exists = mailbox.messagesExists;
+      
       if (exists == 0) return [];
 
       final from = exists > 50 ? exists - 50 + 1 : 1;
@@ -65,7 +64,7 @@ class ImapService {
 
       final result = await _client.fetchMessages(
         sequence,
-        '(UID FLAGS BODY.PEEK[])',
+        '(UID FLAGS INTERNALDATE BODY.PEEK[])',
       );
 
       return result.messages.reversed.toList();
@@ -78,8 +77,6 @@ class ImapService {
   Future<List<MimeMessage>> getUnseenMessages() async {
     await _ensureConnected();
     try {
-      await _client.selectInbox();
-
       final searchResult = await _client.searchMessages(
         searchCriteria: 'UNSEEN',
       );
@@ -90,10 +87,8 @@ class ImapService {
       }
       final result = await _client.fetchMessages(
         sequence,
-        '(UID FLAGS BODY.PEEK[])',
+        '(UID FLAGS INTERNALDATE BODY.PEEK[])',
       );
-
-      print(result.messages[0].sequenceId);
       return result.messages.reversed.toList();
     } on ImapException catch (e) {
       print('IMAP failed with $e');
@@ -104,22 +99,8 @@ class ImapService {
   Future<void> markMessageSeen(int sequenceId) async {
     await _ensureConnected();
     try {
-      await _client.selectInbox();
+      // await _client.selectInbox();
       await _client.markSeen(MessageSequence.fromId(sequenceId));
-    } on ImapException catch (e) {
-      print('IMAP failed with $e');
-      rethrow;
-    }
-  }
-
-  Future<void> createDraftMessage(MimeMessage message) async {
-    await _ensureConnected();
-    try {
-      await _client.appendMessage(
-        message,
-        targetMailboxPath: 'Drafts',
-        flags: [r'\Draft'],
-      );
     } on ImapException catch (e) {
       print('IMAP failed with $e');
       rethrow;
@@ -140,7 +121,6 @@ class ImapService {
   Future<void> archiveMessage(int sequenceId) async {
     await _ensureConnected();
     try {
-      await _client.selectInbox();
       final sequence = MessageSequence.fromId(sequenceId);
 
       await _client.copy(sequence, targetMailboxPath: 'Archive');
@@ -153,3 +133,5 @@ class ImapService {
     }
   }
 }
+
+ImapService imapService = ImapService();

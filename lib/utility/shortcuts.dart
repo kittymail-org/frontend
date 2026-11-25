@@ -14,7 +14,7 @@ class GoHomeAction extends Action<GoHome> {
   void invoke(GoHome intent) {
     sideBarKey.currentState?.select(1);
     pageNavigatorKey.currentState?.pushAndRemoveUntil(
-      pageRoute(const RecievedPage()),
+      pageRoute(const RecievedPage("INBOX")),
       (route) => false,
     );
   }

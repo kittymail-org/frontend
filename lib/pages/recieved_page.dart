@@ -4,7 +4,8 @@ import 'package:kittymail/widgets/profile_picture.dart';
 import 'package:kittymail/widgets/mail_list.dart';
 
 class RecievedPage extends StatelessWidget {
-  const RecievedPage({super.key});
+  final String mailboxName;
+  const RecievedPage(this.mailboxName, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class RecievedPage extends StatelessWidget {
                 tag: 'title',
                 child: Text(
                   'Kittymail',
-                  style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary)
                 )
               ),
               
@@ -36,7 +37,7 @@ class RecievedPage extends StatelessWidget {
           Expanded(
             child: Hero(
               tag: 'mail_list', 
-              child: MailList(activeMessage: -1, changePages: true)
+              child: MailList(activeMessage: -1, changePages: true, mailboxName: this.mailboxName)
             )
           )
         ]

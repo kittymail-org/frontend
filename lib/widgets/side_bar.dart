@@ -29,49 +29,9 @@ class SideBarState extends State<SideBar> {
       child: Column(
         spacing: 20,
         children: [
-          NavigationBarButton(widget: RecievedPage(), icon: Icons.inbox_outlined, active: activeId == 1, callback: () => {setState(() => activeId = 1)}, allowReactivation: true,),
-
-          Container(
-            height: 62,
-            width: 62,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Theme.of(context).colorScheme.surface,
-            ),
-            child: Icon(
-              Icons.near_me_outlined,
-              color: Theme.of(context).colorScheme.tertiary,
-              size: 30,
-            )
-          ),
-
-          Container(
-            height: 62,
-            width: 62,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Theme.of(context).colorScheme.surface,
-            ),
-            child: Icon(
-              Icons.description_outlined,
-              color: Theme.of(context).colorScheme.tertiary,
-              size: 30,
-            )
-          ),
-
-          Container(
-            height: 62,
-            width: 62,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Theme.of(context).colorScheme.surface,
-            ),
-            child: Icon(
-              Icons.error_outline,
-              color: Theme.of(context).colorScheme.tertiary,
-              size: 30,
-            )
-          ),
+          NavigationBarButton(widget: RecievedPage("INBOX"), icon: Icons.inbox_outlined, active: activeId == 1, callback: () => {setState(() => activeId = 1)}, allowReactivation: true,),
+          NavigationBarButton(widget: RecievedPage("Sent"), icon: Icons.near_me_outlined, active: activeId == 2, callback: () => {setState(() => activeId = 2)}, allowReactivation: true,),
+          NavigationBarButton(widget: RecievedPage("Archive"), icon: Icons.error_outline, active: activeId == 4, callback: () => {setState(() => activeId = 4)}, allowReactivation: true,),
 
           Spacer(),
 

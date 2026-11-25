@@ -11,8 +11,9 @@ import 'package:kittymail/widgets/profile_picture.dart';
 class MailPage extends StatelessWidget {
   final MimeMessage activeMessage;
   final List<MimeMessage>? messages;
+  final String mailboxName;
 
-  const MailPage({super.key, required this.activeMessage, this.messages});
+  const MailPage({super.key, required this.activeMessage, this.messages, required this.mailboxName});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,7 @@ class MailPage extends StatelessWidget {
                 Expanded(
                   child: Navigator(
                     key: mailNavigatorKey,
-                    onGenerateRoute: (settings) => mailRoute(activeMessage),
+                    onGenerateRoute: (settings) => mailRoute(activeMessage, mailboxName),
                   )
                 )
               ]
@@ -47,7 +48,7 @@ class MailPage extends StatelessWidget {
               Expanded(
                 child: Navigator(
                   key: mailNavigatorKey,
-                  onGenerateRoute: (settings) => mailRoute(activeMessage),
+                  onGenerateRoute: (settings) => mailRoute(activeMessage, mailboxName),
                 )
               )
             ]
@@ -69,7 +70,7 @@ class TopSection extends StatelessWidget {
           tag: 'title',
           child: Text(
             'Kittymail',
-            style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary)
           )
         ),
         
@@ -104,32 +105,14 @@ class LeftSection extends StatelessWidget {
             tag: 'title',
             child: Text(
               'Kittymail',
-              style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary)
             )
-          ),
-
-          Container(
-            width: 320,
-            padding: EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              border: BoxBorder.all(
-                width: 1,
-                color: Theme.of(context).colorScheme.primary
-              ),
-
-              borderRadius: BorderRadius.circular(16)
-            ),
-
-            child: Text(
-              'You have x unread messages',
-              style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
-            ),
           ),
 
           Expanded(
             child: Hero(
               tag: 'mail_list', 
-              child: MailList(activeMessage: activeMessage!, changePages: false, messages: messages)
+              child: MailList(activeMessage: activeMessage!, changePages: false, mailboxName: "INBOX", messages: messages)
             )
           )
         ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:kittymail/widgets/date_time_picker.dart';
 
 import 'package:kittymail/widgets/profile_picture.dart';
 import 'package:kittymail/widgets/send_button.dart';
@@ -7,9 +8,50 @@ import 'package:kittymail/widgets/send_button.dart';
 final QuillController bodyController = QuillController.basic();
 final TextEditingController subjectController = TextEditingController();
 final TextEditingController recipientController = TextEditingController();
+final TextEditingController dateTimeController = TextEditingController();
 
-class DraftPage extends StatelessWidget {
-  const DraftPage({super.key});
+class DraftPage extends StatefulWidget {
+  final String? initialTopic;
+  final Document? initialContent;
+
+  const DraftPage({
+    super.key,
+    this.initialTopic,
+    this.initialContent,
+  });
+
+  @override
+  State<DraftPage> createState() => _DraftPageState();
+}
+
+class _DraftPageState extends State<DraftPage> {
+  late QuillController bodyController;
+  late TextEditingController subjectController;
+  late TextEditingController recipientController;
+
+  @override
+  void initState() {
+    super.initState();
+
+    subjectController = TextEditingController(
+      text: widget.initialTopic ?? '',
+    );
+
+    recipientController = TextEditingController();
+
+    bodyController = QuillController(
+      document: widget.initialContent ?? Document()..insert(0, ''),
+      selection: const TextSelection.collapsed(offset: 0),
+    );
+  }
+
+  @override
+  void dispose() {
+    subjectController.dispose();
+    recipientController.dispose();
+    bodyController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +65,7 @@ class DraftPage extends StatelessWidget {
                 tag: 'title',
                 child: Text(
                   'Kittymail',
-                  style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary)
                 )
               ),
 
@@ -96,21 +138,40 @@ class DraftPage extends StatelessWidget {
 
                           CustomTextField(title: 'To', controller: recipientController),
 
-                          Expanded(
-                            child: QuillEditor.basic(
-                              controller: bodyController,
-                              config: const QuillEditorConfig(
-                                expands: true,
-                                enableInteractiveSelection: true
-                              ),  
-                            )
+                          DateTimeField(
+                            label: 'Send at',
+                            onChanged: (dt) => print(dt),
+                            controller: dateTimeController,
                           ),
-                          
-                          SendButton(
-                            subjectController: subjectController,
-                            recipientController: recipientController,
-                            bodyController: bodyController
-                          )  
+
+                          Expanded(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Expanded(
+                                  child: ScrollConfiguration(
+                                    behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                                    child: QuillEditor.basic(
+                                      controller: bodyController,
+                                      config: const QuillEditorConfig(
+                                        expands: true,
+                                        enableInteractiveSelection: true,
+                                        scrollable: true
+                                      ),  
+                                    )
+                                  )
+                                ),
+                                
+                                SendButton(
+                                  subjectController: subjectController,
+                                  recipientController: recipientController,
+                                  bodyController: bodyController,
+                                  dateTimeController: dateTimeController
+                                )  
+                              ]
+                            )
+                          )
+
                         ],
                       )
                     ),
