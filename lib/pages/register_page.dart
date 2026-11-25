@@ -146,7 +146,19 @@ class _RegisterPageState extends State<RegisterPage> {
                             String password = widget.passwordController.text.trim();
                             String repeatPassword = widget.repeatPasswordController.text.trim();
 
-                            if(username.isEmpty || password.isEmpty || repeatPassword != password) return;
+                            if(username.isEmpty || password.isEmpty) {
+                              setState(() {
+                                errorMessage = "Fields can't be empty.";
+                              });
+                              return;
+                            };
+
+                            if (repeatPassword != password) {
+                              setState(() {
+                                errorMessage = "Passwords must be the same.";
+                              });
+                              return;
+                            }
 
                             final response = await http.post(
                               Uri.parse('http://23.88.106.174:8080/register'),
