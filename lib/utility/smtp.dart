@@ -1,14 +1,14 @@
 import 'package:enough_mail/smtp.dart';
 
 class SmtpService {
-  final String user;
-  final String password;
-
-  const SmtpService(this.user, this.password);
+  SmtpService();
 
   static const host = '23.88.106.174';
   static const port = 1025;
   
+  late String user;
+  late String password;
+
   Future<void> sendMessage(
     String subject,
     String recipient,
@@ -48,3 +48,5 @@ class SmtpService {
     }
   }
 }
+
+SmtpService smtpService = SmtpService();

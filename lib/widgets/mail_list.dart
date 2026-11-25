@@ -16,15 +16,23 @@ class MailPreview extends StatelessWidget {
   final MimeMessage message;
   final VoidCallback callback;
 
-  const MailPreview({super.key, this.activeMessage, required this.message, required this.callback});
+  const MailPreview({
+    super.key,
+    this.activeMessage,
+    required this.message,
+    required this.callback,
+  });
 
   @override
   Widget build(BuildContext context) {
     final bool isActive = activeMessage == message.uid;
-    final Color color = isActive ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.surface;
-    
+    final Color color =
+        isActive
+            ? Theme.of(context).colorScheme.primary
+            : Theme.of(context).colorScheme.surface;
+
     final DateTime date = message.decodeDate()!.toLocal();
-    final String formattedDate = DateFormat('dd-MM-yyyy').format(date); 
+    final String formattedDate = DateFormat('dd-MM-yyyy').format(date);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -36,11 +44,11 @@ class MailPreview extends StatelessWidget {
             decoration: BoxDecoration(
               border: Border.all(
                 color: Theme.of(context).colorScheme.primary,
-                width: 1
+                width: 1,
               ),
 
               borderRadius: BorderRadius.circular(16),
-              color: color
+              color: color,
             ),
             child: InkWell(
               onTap: () {
@@ -67,30 +75,40 @@ class MailPreview extends StatelessWidget {
                         children: [
                           Text(
                             message.sender.toString(),
-                            style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelLarge!.copyWith(
+                              color: Theme.of(context).colorScheme.tertiary,
+                            ),
                             overflow: TextOverflow.ellipsis,
-                            maxLines: 1
+                            maxLines: 1,
                           ),
 
                           Text(
                             message.decodeSubject().toString(),
-                            style: Theme.of(context).textTheme.labelMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary),
+                            style: Theme.of(
+                              context,
+                            ).textTheme.labelMedium!.copyWith(
+                              color: Theme.of(context).colorScheme.tertiary,
+                            ),
                             overflow: TextOverflow.ellipsis,
-                            maxLines: 1
+                            maxLines: 1,
                           ),
                         ],
-                      )
+                      ),
                     ),
 
                     Text(
                       formattedDate,
-                      style: Theme.of(context).textTheme.labelSmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
-                    )
+                      style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                        color: Theme.of(context).colorScheme.shadow,
+                      ),
+                    ),
                   ],
                 ),
-              )
-            )
-          )
+              ),
+            ),
+          ),
         );
       },
     );
@@ -101,7 +119,12 @@ class MailList extends StatefulWidget {
   final int activeMessage;
   final bool changePages;
   final List<MimeMessage>? messages;
-  const MailList({super.key, required this.activeMessage, required this.changePages, this.messages});
+  const MailList({
+    super.key,
+    required this.activeMessage,
+    required this.changePages,
+    this.messages,
+  });
 
   @override
   State<MailList> createState() => _MailListState();
@@ -118,8 +141,7 @@ class _MailListState extends State<MailList> {
     super.initState();
 
     if (widget.messages == null) {
-      const imap = ImapService('testusername', 'testpassword');
-      messagesFuture = imap.getMessages();
+      messagesFuture = imapService.getMessages();
     } else {
       messagesFuture = Future.value(widget.messages);
     }
@@ -129,27 +151,39 @@ class _MailListState extends State<MailList> {
     return messages.where((message) => message.isSeen != true).length;
   }
 
+  Future<void> loadUnreadMessages() async {
+    try {
+      final unseenMessages = await imapService.getUnseenMessages();
+
+      setState(() {
+        messagesFuture = Future.value(unseenMessages);
+        activeMessage = null;
+      });
+    } catch (e) {
+      debugPrint('Failed to load unseen messages: $e');
+    }
+  }
+
   Widget buildPreviews(List<MimeMessage> messages) {
     return ListView.separated(
       itemCount: messages.length,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, index) {
         final message = messages[index];
-        
+
         return MailPreview(
           activeMessage: activeMessage ?? widget.activeMessage,
           message: message,
-          callback: () {
+          callback: () async {
             setState(() => activeMessage = message.uid);
-
+            try {
+              await imapService.markMessageSeen(message.sequenceId!);
+            } catch (e) {
+              debugPrint('Failed to mark message as seen: $e');
+            }
             if (widget.changePages) {
               pageNavigatorKey.currentState?.push(
-                pageRoute(
-                  MailPage(
-                    activeMessage: message,
-                    messages: messages,
-                  ),
-                ),
+                pageRoute(MailPage(activeMessage: message, messages: messages)),
               );
               return;
             }
@@ -179,29 +213,32 @@ class _MailListState extends State<MailList> {
             children: [
               Text(
                 'Received',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium!
-                    .copyWith(
-                      color: Theme.of(context).colorScheme.tertiary,
-                    ),
+                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                  color: Theme.of(context).colorScheme.tertiary,
+                ),
               ),
               const Spacer(),
               FutureBuilder<List<MimeMessage>>(
                 future: messagesFuture,
                 builder: (context, snapshot) {
-                  final unread = snapshot.hasData
-                      ? countUnreadMessages(snapshot.data!)
-                      : null;
+                  final unread =
+                      snapshot.hasData
+                          ? countUnreadMessages(snapshot.data!)
+                          : null;
 
-                  return Text(
-                    '${unread ?? '?'} unread',
-                    style: Theme.of(context)
-                        .textTheme
-                        .labelSmall!
-                        .copyWith(
+                  return InkWell(
+                    onTap: loadUnreadMessages,
+                    borderRadius: BorderRadius.circular(8),
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: Text(
+                        '${unread ?? '?'} unread',
+                        style: Theme.of(context).textTheme.labelSmall!.copyWith(
                           color: Theme.of(context).colorScheme.shadow,
+                          decoration: TextDecoration.underline,
                         ),
+                      ),
+                    ),
                   );
                 },
               ),
@@ -212,21 +249,15 @@ class _MailListState extends State<MailList> {
               future: messagesFuture,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 if (snapshot.hasError) {
-                  return Center(
-                    child: Text('Error: ${snapshot.error}'),
-                  );
+                  return Center(child: Text('Error: ${snapshot.error}'));
                 }
 
                 if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return const Center(
-                    child: Text('No emails found'),
-                  );
+                  return const Center(child: Text('No emails found'));
                 }
 
                 return buildPreviews(snapshot.data!);

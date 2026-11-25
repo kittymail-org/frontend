@@ -43,16 +43,15 @@ class SendButton extends StatelessWidget {
           color: Theme.of(context).colorScheme.primary
         ),
         child: InkWell(
-          onTap: () {
-            SmtpService smtp = SmtpService('testusername', 'testpassword');
-            
+          onTap: () {        
             String subject = subjectController.text.trim();
             String recipient = recipientController.text.trim();
             String body = bodyController.document.toPlainText().trim();
             String htmlBody = getHtml(bodyController);
             String dateTime = dateTimeController.text.trim();
 
-            smtp.sendMessage(subject, recipient, body, htmlBody, dateTime);
+
+            smtpService.sendMessage(subject, recipient, body, htmlBody);
           },
 
           splashColor: Theme.of(context).colorScheme.secondary,
