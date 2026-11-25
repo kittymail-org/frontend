@@ -37,7 +37,8 @@ class _DateTimeFieldState extends State<DateTimeField> {
             ),
             datePickerTheme: DatePickerThemeData(
               backgroundColor: Theme.of(context).colorScheme.surface,
-              headerForegroundColor: Theme.of(context).colorScheme.tertiary
+              headerForegroundColor: Theme.of(context).colorScheme.tertiary,
+              headerHeadlineStyle: Theme.of(context).textTheme.headlineLarge!.copyWith(fontSize: 25)
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.tertiary),
