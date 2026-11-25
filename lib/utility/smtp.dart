@@ -35,8 +35,8 @@ class SmtpService {
         plainText: body,
         htmlText: htmlBody,
       )
-        ..from = [MailAddress('Goat', 'testusername@example.com')]
-        ..to = [MailAddress('Bum', recipient)]
+        ..from = [MailAddress(null, '$user@example.com')]
+        ..to = [MailAddress(null, recipient)]
         ..subject = subject;
       final mimeMessage = builder.buildMimeMessage();
       final sendResponse = await client.sendMessage(mimeMessage);

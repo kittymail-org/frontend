@@ -1,5 +1,6 @@
 import 'package:enough_mail/imap.dart';
 import 'package:flutter/material.dart';
+import 'package:kittymail/pages/register_page.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -33,140 +34,161 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Hero(
-            tag: 'title',
-            child: Text(
-              'Kittymail',
-              style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
-            )
-          ),
-
-          SizedBox(
-            height: 70
-          ),
-
-          Container(
-            width: 500,
-
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: Theme.of(context).colorScheme.primary,
-                width: 1
-              ),
-              borderRadius: BorderRadius.circular(20)
+    return Scaffold(
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Hero(
+              tag: 'title',
+              child: Text(
+                'Kittymail',
+                style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+              )
             ),
 
-            child: Padding(
-              padding: EdgeInsetsGeometry.symmetric(vertical: 30, horizontal: 20),
-              child: Column(
-                spacing: 17,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CustomTextField(label: 'Username', controller: widget.usernameController),
-                  CustomTextField(label: 'Password', controller: widget.passwordController, hide: true),
+            SizedBox(
+              height: 70
+            ),
 
-                  Text(
-                    errorMessage,
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.error),
-                  ),
+            Container(
+              width: 500,
 
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Checkbox(
-                        hoverColor: Colors.transparent,
-                        overlayColor: WidgetStateProperty.all(Colors.transparent),
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.primary,
+                  width: 1
+                ),
+                borderRadius: BorderRadius.circular(20)
+              ),
 
-                        side: BorderSide(
-                          color: Theme.of(context).colorScheme.primary,
-                          width: 1,
-                        ),
-                        value: rememberLoginData,
-                        onChanged: (value) {
-                          setState(() {
-                            rememberLoginData = !rememberLoginData;
-                          });
-                        },
-                      ),
-                      Text(
-                        "Remember me",
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
-                      ),
-                    ],
-                  ),
+              child: Padding(
+                padding: EdgeInsetsGeometry.symmetric(vertical: 30, horizontal: 20),
+                child: Column(
+                  spacing: 17,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomTextField(label: 'Username', controller: widget.usernameController),
+                    CustomTextField(label: 'Password', controller: widget.passwordController, hide: true),
 
-                  SizedBox(
-                    height: 20,
-                  ),
-
-                  Material(
-                    color: Colors.transparent,
-
-                    child: Ink(
-                      height: 50,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(35),
-                        color: Theme.of(context).colorScheme.secondary
-                      ),
-
-                      child: InkWell(
-                        onTap: () async {
-                          String username = widget.usernameController.text.trim();
-                          String password = widget.passwordController.text.trim();
-
-                          if(username.isEmpty || password.isEmpty) return;
-
-                          try {
-                            ImapClient imap = ImapClient();
-                            await imap.connectToServer(ImapService.host, ImapService.port, isSecure: false);
-                            await imap.login(username, password);
-                          }
-                          catch (e) {
-                            setState(() {
-                              errorMessage = 'Invalid login data.';
-                            });
-                            return;
-                          }
-
-                          smtpService.user = username;
-                          imapService.user = username;
-
-                          smtpService.password = password;
-                          imapService.password = password;                          
-                        
-                          if(rememberLoginData == true) saveLoginData(username, password);
-
-                          appNavigatorKey.currentState!.push(
-                            MaterialPageRoute(
-                              builder: (context) => const MailboxPage(),
-                            ),
-                          );
-                        },
-                        
-                        borderRadius: BorderRadius.circular(35),
-                        highlightColor: Theme.of(context).colorScheme.secondary,
-                        splashColor: Theme.of(context).colorScheme.secondary,
-                        
-                        child: Center(
-                          child: Text(
-                            'Login',
-                            
-                            style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.surface),
-                          )
-                        ),
-                      ),
+                    Text(
+                      errorMessage,
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.error),
                     ),
-                  )
-                ],
+
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Checkbox(
+                          hoverColor: Colors.transparent,
+                          overlayColor: WidgetStateProperty.all(Colors.transparent),
+
+                          side: BorderSide(
+                            color: Theme.of(context).colorScheme.primary,
+                            width: 1,
+                          ),
+                          value: rememberLoginData,
+                          onChanged: (value) {
+                            setState(() {
+                              rememberLoginData = !rememberLoginData;
+                            });
+                          },
+                        ),
+                        Text(
+                          "Remember me",
+                          style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).colorScheme.shadow)
+                        ),
+
+                        Spacer(),
+
+                        TextButton(
+                          onPressed: () {
+                            appNavigatorKey.currentState!.pushReplacement(
+                              MaterialPageRoute(
+                                builder: (context) => RegisterPage(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            'Register',
+                            style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                              color: Theme.of(context).colorScheme.tertiary,
+                              decoration: TextDecoration.underline 
+                            )
+                          ),
+                        )
+                      ],
+                    ),
+
+                    SizedBox(
+                      height: 20,
+                    ),
+
+                    Material(
+                      color: Colors.transparent,
+
+                      child: Ink(
+                        height: 50,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(35),
+                          color: Theme.of(context).colorScheme.secondary
+                        ),
+
+                        child: InkWell(
+                          onTap: () async {
+                            String username = widget.usernameController.text.trim();
+                            String password = widget.passwordController.text.trim();
+
+                            if(username.isEmpty || password.isEmpty) return;
+
+                            try {
+                              ImapClient imap = ImapClient();
+                              await imap.connectToServer(ImapService.host, ImapService.port, isSecure: false);
+                              await imap.login(username, password);
+                            }
+                            catch (e) {
+                              setState(() {
+                                errorMessage = 'Invalid login data.';
+                              });
+                              return;
+                            }
+
+                            smtpService.user = username;
+                            imapService.user = username;
+
+                            smtpService.password = password;
+                            imapService.password = password;                          
+                          
+                            if(rememberLoginData == true) saveLoginData(username, password);
+
+                            appNavigatorKey.currentState!.push(
+                              MaterialPageRoute(
+                                builder: (context) => const MailboxPage(),
+                              ),
+                            );
+                          },
+                          
+                          borderRadius: BorderRadius.circular(35),
+                          highlightColor: Theme.of(context).colorScheme.secondary,
+                          splashColor: Theme.of(context).colorScheme.secondary,
+                          
+                          child: Center(
+                            child: Text(
+                              'Login',
+                              
+                              style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Theme.of(context).colorScheme.surface),
+                            )
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
               ),
-            ),
-          )
-        ],
-      ),
+            )
+          ],
+        ),
+      )
     );
   }
 }
