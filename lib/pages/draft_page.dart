@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
+import 'package:kittymail/widgets/date_time_picker.dart';
 
 import 'package:kittymail/widgets/profile_picture.dart';
 import 'package:kittymail/widgets/send_button.dart';
@@ -7,6 +8,7 @@ import 'package:kittymail/widgets/send_button.dart';
 final QuillController bodyController = QuillController.basic();
 final TextEditingController subjectController = TextEditingController();
 final TextEditingController recipientController = TextEditingController();
+final TextEditingController dateTimeController = TextEditingController();
 
 class DraftPage extends StatelessWidget {
   
@@ -98,6 +100,12 @@ class DraftPage extends StatelessWidget {
 
                           CustomTextField(title: 'To', controller: recipientController),
 
+                          DateTimeField(
+                            label: 'Send at',
+                            onChanged: (dt) => print(dt),
+                            controller: dateTimeController,
+                          ),
+
                           Expanded(
                             child: QuillEditor.basic(
                               controller: bodyController,
@@ -111,7 +119,8 @@ class DraftPage extends StatelessWidget {
                           SendButton(
                             subjectController: subjectController,
                             recipientController: recipientController,
-                            bodyController: bodyController
+                            bodyController: bodyController,
+                            dateTimeController: dateTimeController
                           )  
                         ],
                       )

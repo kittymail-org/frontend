@@ -13,7 +13,8 @@ class SmtpService {
     String subject,
     String recipient,
     String body,
-    String htmlBody
+    String htmlBody,
+    String dateTime
   ) async {
     print('$subject, $recipient, $body, $htmlBody');
 
@@ -37,7 +38,8 @@ class SmtpService {
       )
         ..from = [MailAddress('Goat', 'testusername@example.com')]
         ..to = [MailAddress('Bum', recipient)]
-        ..subject = subject;
+        ..subject = subject
+        ..addHeader('X-Kittymail-Scheduled-At', dateTime);
       final mimeMessage = builder.buildMimeMessage();
       final sendResponse = await client.sendMessage(mimeMessage);
       print('message sent: ${sendResponse.isOkStatus}');

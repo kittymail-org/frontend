@@ -6,15 +6,17 @@ import 'package:vsc_quill_delta_to_html/vsc_quill_delta_to_html.dart';
 import 'package:kittymail/utility/smtp.dart';
 
 class SendButton extends StatelessWidget {
-  final TextEditingController subjectController;
   final TextEditingController recipientController;
+  final TextEditingController dateTimeController;
+  final TextEditingController subjectController;
   final QuillController bodyController;
   
   const SendButton({
     super.key,
 
-    required this.subjectController,
     required this.recipientController,
+    required this.dateTimeController,
+    required this.subjectController,
     required this.bodyController
   });
 
@@ -46,6 +48,8 @@ class SendButton extends StatelessWidget {
             String recipient = recipientController.text.trim();
             String body = bodyController.document.toPlainText().trim();
             String htmlBody = getHtml(bodyController);
+            String dateTime = dateTimeController.text.trim();
+
 
             smtpService.sendMessage(subject, recipient, body, htmlBody);
           },
