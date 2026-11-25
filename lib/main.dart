@@ -44,7 +44,7 @@ class MainApp extends StatelessWidget {
 
         },
         child: Actions(
-          actions: {GoHome: GoHomeAction(), CreateDraft: CreateDraftAction()},
+          actions: {GoHome: GoHomeAction(), CreateDraft: CreateDraftAction(), GoSent: GoSentAction(), GoArchive: GoArchiveAction()},
           child: Navigator(
             key: appNavigatorKey,
             onGenerateRoute: (settings) => MaterialPageRoute(
