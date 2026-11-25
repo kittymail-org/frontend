@@ -19,7 +19,7 @@ class RecievedPage extends StatelessWidget {
                 tag: 'title',
                 child: Text(
                   'Kittymail',
-                  style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary)
                 )
               ),
               

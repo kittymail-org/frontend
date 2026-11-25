@@ -141,8 +141,7 @@ class _MailListState extends State<MailList> {
     super.initState();
 
     if (widget.messages == null) {
-      final imap = ImapService('testusername', 'testpassword');
-      messagesFuture = imap.getMessages();
+      messagesFuture = imapService.getMessages();
     } else {
       messagesFuture = Future.value(widget.messages);
     }

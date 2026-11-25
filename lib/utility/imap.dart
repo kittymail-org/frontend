@@ -1,18 +1,16 @@
 import 'package:enough_mail/imap.dart';
 
 class ImapService {
-  final String user;
-  final String password;
-
-  static const host = '23.88.106.174';
-  static const port = 1143;
-
-  late final ImapClient _client;
-
-  ImapService(this.user, this.password) {
+  ImapService() {
     _client = ImapClient(isLogEnabled: false);
   }
 
+  static const host = '23.88.106.174';
+  static const port = 1143;
+  
+  late String user;
+  late String password;
+  late final ImapClient _client;
   late final _connection = _connect();
 
   Future<void> _connect() async {
@@ -58,6 +56,7 @@ class ImapService {
     try {
       final mailbox = await _client.selectInbox();
       final exists = mailbox.messagesExists;
+      
       if (exists == 0) return [];
 
       final from = exists > 50 ? exists - 50 + 1 : 1;
@@ -153,3 +152,5 @@ class ImapService {
     }
   }
 }
+
+ImapService imapService = ImapService();

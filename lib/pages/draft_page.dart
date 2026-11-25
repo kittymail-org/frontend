@@ -9,6 +9,8 @@ final TextEditingController subjectController = TextEditingController();
 final TextEditingController recipientController = TextEditingController();
 
 class DraftPage extends StatelessWidget {
+  
+
   const DraftPage({super.key});
 
   @override
@@ -23,7 +25,7 @@ class DraftPage extends StatelessWidget {
                 tag: 'title',
                 child: Text(
                   'Kittymail',
-                  style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: Theme.of(context).colorScheme.tertiary)
+                  style: Theme.of(context).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.tertiary)
                 )
               ),
 
