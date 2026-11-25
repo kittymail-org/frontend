@@ -45,8 +45,10 @@ class DialogShortcuts extends StatelessWidget {
           title: const Text('Keyboard'),
           content: const SingleChildScrollView(
             child: Text(
-              'Command + H - opens received mailbox\n'
-              'Command + D - opens draft\n',
+              'Control + H - opens received mailbox\n'
+              'Control + D - opens draft\n'
+              'Control + S - opens sent\n'
+              'Control + A - opens archive',
             ),
           ),
           actions: <Widget>[

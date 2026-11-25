@@ -37,6 +37,11 @@ class MainApp extends StatelessWidget {
             const GoHome(),
           LogicalKeySet(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyD):
             const CreateDraft(),
+          LogicalKeySet(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyS):
+            const GoSent(),
+          LogicalKeySet(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyA):
+            const GoArchive(),
+
         },
         child: Actions(
           actions: {GoHome: GoHomeAction(), CreateDraft: CreateDraftAction()},

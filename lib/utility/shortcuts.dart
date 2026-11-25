@@ -20,6 +20,37 @@ class GoHomeAction extends Action<GoHome> {
   }
 }
 
+class GoSent extends Intent {
+  const GoSent();
+}
+
+class GoSentAction extends Action<GoSent> {
+  @override
+  void invoke(GoSent intent) {
+    sideBarKey.currentState?.select(2);
+    pageNavigatorKey.currentState?.pushAndRemoveUntil(
+      pageRoute(const RecievedPage("Sent")),
+        (route) => false,
+    );
+  }
+}
+
+class GoArchive extends Intent {
+  const GoArchive();
+}
+
+class GoArchiveAction extends Action<GoArchive> {
+  @override
+  void invoke(GoArchive intent) {
+    sideBarKey.currentState?.select(3);
+    pageNavigatorKey.currentState?.pushAndRemoveUntil(
+      pageRoute(const RecievedPage("Archive")),
+        (route) => false,
+    );
+  }
+}
+
+
 class CreateDraft extends Intent {
   const CreateDraft();
 }
