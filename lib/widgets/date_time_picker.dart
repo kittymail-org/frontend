@@ -14,6 +14,10 @@ class DateTimeField extends StatefulWidget {
 class _DateTimeFieldState extends State<DateTimeField> {
   DateTime? value;
 
+  String formatGoTime(DateTime dt, {String? zoneName}) {
+    return dt.toUtc().toIso8601String();
+  }
+
   Future<void> _pick() async {
     final now = DateTime.now();
 
@@ -83,7 +87,7 @@ class _DateTimeFieldState extends State<DateTimeField> {
 
     setState(() {
       value = picked;
-      widget.controller.text = MaterialLocalizations.of(context).formatShortDate(picked) + '  ' + TimeOfDay.fromDateTime(picked).format(context);
+      widget.controller.text = formatGoTime(picked);
     });
     widget.onChanged?.call(picked);
   }
