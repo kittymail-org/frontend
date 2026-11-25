@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:vsc_quill_delta_to_html/vsc_quill_delta_to_html.dart';
 
+import 'package:kittymail/utility/routes.dart';
 import 'package:kittymail/utility/smtp.dart';
+import 'package:kittymail/utility/navigator_keys.dart';
+import 'package:kittymail/pages/recieved_page.dart';
 
 class SendButton extends StatelessWidget {
   final TextEditingController recipientController;
@@ -52,6 +55,8 @@ class SendButton extends StatelessWidget {
 
 
             smtpService.sendMessage(subject, recipient, body, htmlBody, dateTime);
+
+            pageNavigatorKey.currentState?.pushReplacement(pageRoute(RecievedPage("INBOX")));
           },
 
           splashColor: Theme.of(context).colorScheme.secondary,

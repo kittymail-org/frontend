@@ -29,7 +29,7 @@ class MailboxPage extends StatelessWidget {
                         HeroController(),
                       ],
                       key: pageNavigatorKey,
-                      onGenerateRoute: (settings) => pageRoute(RecievedPage()),
+                      onGenerateRoute: (settings) => pageRoute(RecievedPage("INBOX")),
                     ),
                   ),
 
@@ -61,7 +61,7 @@ class MailboxPage extends StatelessWidget {
                       HeroController(),
                     ],
                     key: pageNavigatorKey,
-                    onGenerateRoute: (settings) => pageRoute(RecievedPage()),
+                    onGenerateRoute: (settings) => pageRoute(RecievedPage("INBOX")),
                   ),
                 ),
               )

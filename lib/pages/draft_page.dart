@@ -10,10 +10,48 @@ final TextEditingController subjectController = TextEditingController();
 final TextEditingController recipientController = TextEditingController();
 final TextEditingController dateTimeController = TextEditingController();
 
-class DraftPage extends StatelessWidget {
-  
+class DraftPage extends StatefulWidget {
+  final String? initialTopic;
+  final Document? initialContent;
 
-  const DraftPage({super.key});
+  const DraftPage({
+    super.key,
+    this.initialTopic,
+    this.initialContent,
+  });
+
+  @override
+  State<DraftPage> createState() => _DraftPageState();
+}
+
+class _DraftPageState extends State<DraftPage> {
+  late QuillController bodyController;
+  late TextEditingController subjectController;
+  late TextEditingController recipientController;
+
+  @override
+  void initState() {
+    super.initState();
+
+    subjectController = TextEditingController(
+      text: widget.initialTopic ?? '',
+    );
+
+    recipientController = TextEditingController();
+
+    bodyController = QuillController(
+      document: widget.initialContent ?? Document()..insert(0, ''),
+      selection: const TextSelection.collapsed(offset: 0),
+    );
+  }
+
+  @override
+  void dispose() {
+    subjectController.dispose();
+    recipientController.dispose();
+    bodyController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

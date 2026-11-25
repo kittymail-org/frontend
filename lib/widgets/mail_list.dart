@@ -121,10 +121,12 @@ class MailList extends StatefulWidget {
   final int activeMessage;
   final bool changePages;
   final List<MimeMessage>? messages;
+  final String mailboxName;
   const MailList({
     super.key,
     required this.activeMessage,
     required this.changePages,
+    required this.mailboxName,
     this.messages,
   });
 
@@ -143,7 +145,7 @@ class _MailListState extends State<MailList> {
     super.initState();
 
     if (widget.messages == null) {
-      messagesFuture = imapService.getMessages();
+      messagesFuture = imapService.getMessages(widget.mailboxName);
     } else {
       messagesFuture = Future.value(widget.messages);
     }
@@ -185,12 +187,12 @@ class _MailListState extends State<MailList> {
             }
             if (widget.changePages) {
               pageNavigatorKey.currentState?.push(
-                pageRoute(MailPage(activeMessage: message, messages: messages)),
+                pageRoute(MailPage(activeMessage: message, messages: messages, mailboxName: widget.mailboxName)),
               );
               return;
             }
 
-            mailNavigatorKey.currentState?.push(mailRoute(message));
+            mailNavigatorKey.currentState?.push(mailRoute(message, widget.mailboxName));
           },
         );
       },
@@ -214,35 +216,25 @@ class _MailListState extends State<MailList> {
           Row(
             children: [
               Text(
-                'Received',
+                widget.mailboxName,
                 style: Theme.of(context).textTheme.titleMedium!.copyWith(
                   color: Theme.of(context).colorScheme.tertiary,
                 ),
               ),
               const Spacer(),
-              FutureBuilder<List<MimeMessage>>(
-                future: messagesFuture,
-                builder: (context, snapshot) {
-                  final unread =
-                      snapshot.hasData
-                          ? countUnreadMessages(snapshot.data!)
-                          : null;
-
-                  return InkWell(
-                    onTap: loadUnreadMessages,
-                    borderRadius: BorderRadius.circular(8),
-                    child: Padding(
-                      padding: const EdgeInsets.all(4),
-                      child: Text(
-                        '${unread ?? '?'} unread',
-                        style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                          color: Theme.of(context).colorScheme.shadow,
-                          decoration: TextDecoration.underline,
-                        ),
-                      ),
+              InkWell(
+                onTap: loadUnreadMessages,
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Text(
+                    'Filter unread',
+                    style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                      color: Theme.of(context).colorScheme.shadow,
+                      decoration: TextDecoration.underline,
                     ),
-                  );
-                },
+                  ),
+                ),
               ),
             ],
           ),
