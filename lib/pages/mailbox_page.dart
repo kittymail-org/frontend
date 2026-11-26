@@ -47,7 +47,7 @@ class MailboxPage extends StatelessWidget {
 
           return Row(
             children: [
-              SideBar(),
+              SideBar(key: sideBarKey),
 
               SizedBox(
                 height: 24,
